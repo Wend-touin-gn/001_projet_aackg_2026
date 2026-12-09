@@ -1,0 +1,261 @@
+{% extends "graphe/base.html" %}
+
+{% block contenu %}
+
+<div class="page-container">
+
+    <div class="page-header">
+
+
+    <div style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+">
+
+    <a href="{% url 'experiences:tableau_de_bord' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           {% if request.resolver_match.url_name == 'tableau_de_bord' %}
+               background: #0f766e;
+               color: white;
+               border: 1px solid #0f766e;
+           {% else %}
+               background: white;
+               color: #334155;
+               border: 1px solid #cbd5e1;
+           {% endif %}
+       ">
+        Tableau de bord
+    </a>
+
+
+    <a href="{% url 'experiences:conclusions' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           {% if request.resolver_match.url_name == 'conclusions' %}
+               background: #0f766e;
+               color: white;
+               border: 1px solid #0f766e;
+           {% else %}
+               background: white;
+               color: #334155;
+               border: 1px solid #cbd5e1;
+           {% endif %}
+       ">
+        Conclusions statistiques
+    </a>
+
+
+    <a href="{% url 'experiences:export_csv' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           background: white;
+           color: #334155;
+           border: 1px solid #cbd5e1;
+       ">
+        Exporter CSV
+    </a>
+
+
+    <a href="{% url 'experiences:api_resume' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           background: white;
+           color: #334155;
+           border: 1px solid #cbd5e1;
+       ">
+        API JSON
+    </a>
+
+</div>
+
+</div>
+
+
+    <!-- COMPARAISONS -->
+
+    <div class="card">
+
+        <h2>Comparaisons à la stratégie AUCUNE</h2>
+
+        <p>
+            Les écarts présentés correspondent à la différence
+            moyenne de Hits@10 entre la stratégie testée
+            et la stratégie de référence.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+                        <th>Rareté</th>
+                        <th>Stratégie</th>
+                        <th>N</th>
+                        <th>Écart moyen</th>
+                        <th>IC 95 %</th>
+                        <th>p</th>
+                        <th>p Holm</th>
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for t in tests %}
+
+                    <tr>
+
+                        <td>
+                            {{ t.taux }} %
+                        </td>
+
+                        <td>
+                            {{ t.strategie }}
+                        </td>
+
+                        <td>
+                            {{ t.n }}
+                        </td>
+
+                        <td>
+
+                            {% if t.ecart != None %}
+                                {{ t.ecart|floatformat:4 }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if t.ic_inf != None %}
+
+                                [
+                                {{ t.ic_inf|floatformat:4 }}
+                                ;
+                                {{ t.ic_sup|floatformat:4 }}
+                                ]
+
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if t.p != None %}
+                                {{ t.p|floatformat:4 }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if t.p_holm != None %}
+                                {{ t.p_holm|floatformat:4 }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+                            Aucune comparaison disponible
+                            pour le graphe actif.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- INTERPRETATION -->
+
+    <div class="card">
+
+        <h2>Interprétation des résultats</h2>
+
+        <p>
+            Un écart positif indique que la stratégie testée
+            obtient en moyenne un Hits@10 supérieur
+            à la stratégie AUCUNE.
+        </p>
+
+        <p>
+            Un écart négatif indique une performance
+            moyenne inférieure.
+        </p>
+
+        <p>
+            L'intervalle bootstrap décrit l'incertitude
+            autour de l'écart moyen estimé.
+        </p>
+
+        <p>
+            La p-valeur du test de permutation fournit une
+            indication sur la compatibilité de l'écart observé
+            avec l'hypothèse nulle.
+        </p>
+
+        <p>
+            La p-valeur ajustée par Holm tient compte
+            de plusieurs comparaisons.
+        </p>
+
+        <p>
+            Les résultats doivent être interprétés en tenant
+            compte du nombre de graines, du graphe utilisé,
+            de la relation étudiée et des limites du moteur.
+        </p>
+
+    </div>
+
+
+</div>
+
+{% endblock %}

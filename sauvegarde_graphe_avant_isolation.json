@@ -1,0 +1,3109 @@
+[
+{
+  "model": "graphe.typeentite",
+  "pk": 1,
+  "fields": {
+    "code": "site",
+    "libelle": "",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 2,
+  "fields": {
+    "code": "region",
+    "libelle": "",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 3,
+  "fields": {
+    "code": "zone",
+    "libelle": "",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 4,
+  "fields": {
+    "code": "culture",
+    "libelle": "",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 5,
+  "fields": {
+    "code": "stade",
+    "libelle": "",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 6,
+  "fields": {
+    "code": "pays",
+    "libelle": "pays",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 7,
+  "fields": {
+    "code": "famille_culture",
+    "libelle": "famille culture",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 8,
+  "fields": {
+    "code": "jeu_de_donnees",
+    "libelle": "jeu de donnees",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 9,
+  "fields": {
+    "code": "institution",
+    "libelle": "institution",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 10,
+  "fields": {
+    "code": "sous_region",
+    "libelle": "sous region",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 11,
+  "fields": {
+    "code": "vocabulaire",
+    "libelle": "vocabulaire",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 12,
+  "fields": {
+    "code": "indicateur",
+    "libelle": "indicateur",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 13,
+  "fields": {
+    "code": "variable",
+    "libelle": "variable",
+    "version": null
+  }
+},
+{
+  "model": "graphe.typeentite",
+  "pk": 14,
+  "fields": {
+    "code": "phenomene",
+    "libelle": "phenomene",
+    "version": null
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 1,
+  "fields": {
+    "nom": "Site maïs Dschang",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 2,
+  "fields": {
+    "nom": "Ouest",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 3,
+  "fields": {
+    "nom": "Zone des hauts plateaux de l'Ouest",
+    "type": 3,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 4,
+  "fields": {
+    "nom": "Maïs",
+    "type": 4,
+    "version": null,
+    "fictive": false,
+    "uri": "http://aims.fao.org/aos/agrovoc/c_12332"
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 5,
+  "fields": {
+    "nom": "Stade de mi-saison (floraison)",
+    "type": 5,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 6,
+  "fields": {
+    "nom": "Adamaoua",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 7,
+  "fields": {
+    "nom": "Centre",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 8,
+  "fields": {
+    "nom": "Est",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 9,
+  "fields": {
+    "nom": "Extrême-Nord",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 10,
+  "fields": {
+    "nom": "Littoral",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 11,
+  "fields": {
+    "nom": "Nord",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 12,
+  "fields": {
+    "nom": "Nord-Ouest",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 13,
+  "fields": {
+    "nom": "Sud-Ouest",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 14,
+  "fields": {
+    "nom": "Sud",
+    "type": 2,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 15,
+  "fields": {
+    "nom": "Cameroun",
+    "type": 6,
+    "version": null,
+    "fictive": false,
+    "uri": "http://www.wikidata.org/entity/Q1009"
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 16,
+  "fields": {
+    "nom": "Zone des hautes savanes guinéennes",
+    "type": 3,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 17,
+  "fields": {
+    "nom": "Zone forestière à pluviométrie bimodale",
+    "type": 3,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 18,
+  "fields": {
+    "nom": "Zone soudano-sahélienne",
+    "type": 3,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 19,
+  "fields": {
+    "nom": "Zone forestière à pluviométrie monomodale",
+    "type": 3,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 20,
+  "fields": {
+    "nom": "Arachide",
+    "type": 4,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 21,
+  "fields": {
+    "nom": "Haricot",
+    "type": 4,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 22,
+  "fields": {
+    "nom": "Manioc",
+    "type": 4,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 23,
+  "fields": {
+    "nom": "Mil",
+    "type": 4,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 24,
+  "fields": {
+    "nom": "Sorgho",
+    "type": 4,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 25,
+  "fields": {
+    "nom": "Légumineuses",
+    "type": 7,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 26,
+  "fields": {
+    "nom": "Racines et tubercules",
+    "type": 7,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 27,
+  "fields": {
+    "nom": "Céréales",
+    "type": 7,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 28,
+  "fields": {
+    "nom": "CHIRPS",
+    "type": 8,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 29,
+  "fields": {
+    "nom": "NASA POWER",
+    "type": 8,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 30,
+  "fields": {
+    "nom": "Climate Hazards Center",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 31,
+  "fields": {
+    "nom": "ENSAI",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 32,
+  "fields": {
+    "nom": "FAO",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 33,
+  "fields": {
+    "nom": "FASA",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 34,
+  "fields": {
+    "nom": "INS",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 35,
+  "fields": {
+    "nom": "IRAD",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 36,
+  "fields": {
+    "nom": "ISSEA",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 37,
+  "fields": {
+    "nom": "MINADER",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 38,
+  "fields": {
+    "nom": "NASA",
+    "type": 9,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 39,
+  "fields": {
+    "nom": "Afrique centrale",
+    "type": 10,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 40,
+  "fields": {
+    "nom": "AGROVOC",
+    "type": 11,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 41,
+  "fields": {
+    "nom": "Indice de satisfaction hydrique",
+    "type": 12,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 42,
+  "fields": {
+    "nom": "Pluie décadaire",
+    "type": 13,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 43,
+  "fields": {
+    "nom": "Évapotranspiration potentielle",
+    "type": 13,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 44,
+  "fields": {
+    "nom": "Stade initial",
+    "type": 5,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 45,
+  "fields": {
+    "nom": "Stade de développement",
+    "type": 5,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 46,
+  "fields": {
+    "nom": "Stade d'arrière-saison",
+    "type": 5,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 47,
+  "fields": {
+    "nom": "Site maïs Bafoussam",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 48,
+  "fields": {
+    "nom": "Site maïs Bamenda",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 49,
+  "fields": {
+    "nom": "Site maïs Ndop",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 50,
+  "fields": {
+    "nom": "Site maïs Batouri",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 51,
+  "fields": {
+    "nom": "Site maïs Bertoua",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 52,
+  "fields": {
+    "nom": "Site maïs Nkolbisson",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 53,
+  "fields": {
+    "nom": "Site maïs Buea",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 54,
+  "fields": {
+    "nom": "Site maïs Ebolowa",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 55,
+  "fields": {
+    "nom": "Site maïs Sangmélima",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 56,
+  "fields": {
+    "nom": "Site maïs Garoua",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 57,
+  "fields": {
+    "nom": "Site maïs Guider",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 58,
+  "fields": {
+    "nom": "Site maïs Kaélé",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 59,
+  "fields": {
+    "nom": "Site maïs Kumba",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 60,
+  "fields": {
+    "nom": "Site maïs Loum",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 61,
+  "fields": {
+    "nom": "Site maïs Nkongsamba",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 62,
+  "fields": {
+    "nom": "Site maïs Maroua",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 63,
+  "fields": {
+    "nom": "Site maïs Mbalmayo",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 64,
+  "fields": {
+    "nom": "Site maïs Meiganga",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 65,
+  "fields": {
+    "nom": "Site maïs Ngaoundéré",
+    "type": 1,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.entite",
+  "pk": 66,
+  "fields": {
+    "nom": "Stress hydrique du maïs",
+    "type": 14,
+    "version": null,
+    "fictive": false,
+    "uri": ""
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 1,
+  "fields": {
+    "code": "situe_dans",
+    "libelle": "situe dans"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 2,
+  "fields": {
+    "code": "situee_dans_zone",
+    "libelle": "situee dans zone"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 3,
+  "fields": {
+    "code": "culture_suivie",
+    "libelle": "culture suivie"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 4,
+  "fields": {
+    "code": "a_pour_stade",
+    "libelle": "a pour stade"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 5,
+  "fields": {
+    "code": "ordre",
+    "libelle": "ordre"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 6,
+  "fields": {
+    "code": "coefficient_cultural",
+    "libelle": "coefficient cultural"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 7,
+  "fields": {
+    "code": "seuil_satisfaction_hydrique",
+    "libelle": "seuil satisfaction hydrique"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 8,
+  "fields": {
+    "code": "publie",
+    "libelle": "publie"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 9,
+  "fields": {
+    "code": "zone_de",
+    "libelle": "zone de"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 10,
+  "fields": {
+    "code": "voisin_de",
+    "libelle": "voisin de"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 11,
+  "fields": {
+    "code": "regime_pluviometrique",
+    "libelle": "regime pluviometrique"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 12,
+  "fields": {
+    "code": "implantee_dans",
+    "libelle": "implantee dans"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 13,
+  "fields": {
+    "code": "region_de",
+    "libelle": "region de"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 14,
+  "fields": {
+    "code": "cultivee_dans",
+    "libelle": "cultivee dans"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 15,
+  "fields": {
+    "code": "affecte",
+    "libelle": "affecte"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 16,
+  "fields": {
+    "code": "situe_en",
+    "libelle": "situe en"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 17,
+  "fields": {
+    "code": "formule",
+    "libelle": "formule"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 18,
+  "fields": {
+    "code": "appartient_a",
+    "libelle": "appartient a"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 19,
+  "fields": {
+    "code": "mois_de_semis_mais",
+    "libelle": "mois de semis mais"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 20,
+  "fields": {
+    "code": "duree_decades",
+    "libelle": "duree decades"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 21,
+  "fields": {
+    "code": "produit_par",
+    "libelle": "produit par"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 22,
+  "fields": {
+    "code": "calcule_a_partir_de",
+    "libelle": "calcule a partir de"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 23,
+  "fields": {
+    "code": "sensibilite_au_stress",
+    "libelle": "sensibilite au stress"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 24,
+  "fields": {
+    "code": "mesure_par",
+    "libelle": "mesure par"
+  }
+},
+{
+  "model": "graphe.relation",
+  "pk": 25,
+  "fields": {
+    "code": "source_recommandee",
+    "libelle": "source recommandee"
+  }
+},
+{
+  "model": "graphe.versiongraphe",
+  "pk": 1,
+  "fields": {
+    "code": "td3",
+    "gelee": true,
+    "empreinte": ""
+  }
+},
+{
+  "model": "graphe.versiongraphe",
+  "pk": 2,
+  "fields": {
+    "code": "td3-rdf",
+    "gelee": false,
+    "empreinte": ""
+  }
+},
+{
+  "model": "graphe.versiongraphe",
+  "pk": 3,
+  "fields": {
+    "code": "v1-rdf",
+    "gelee": false,
+    "empreinte": ""
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 1,
+  "fields": {
+    "version": 1,
+    "sujet": 1,
+    "relation": 1,
+    "objet": 2,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 2,
+  "fields": {
+    "version": 1,
+    "sujet": 2,
+    "relation": 2,
+    "objet": 3,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 3,
+  "fields": {
+    "version": 1,
+    "sujet": 1,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 4,
+  "fields": {
+    "version": 1,
+    "sujet": 4,
+    "relation": 4,
+    "objet": 5,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 5,
+  "fields": {
+    "version": 1,
+    "sujet": 5,
+    "relation": 5,
+    "objet": null,
+    "valeur": "3",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 7,
+  "fields": {
+    "version": 1,
+    "sujet": 5,
+    "relation": 7,
+    "objet": null,
+    "valeur": "0.8",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 8,
+  "fields": {
+    "version": 2,
+    "sujet": 1,
+    "relation": 1,
+    "objet": 2,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 9,
+  "fields": {
+    "version": 2,
+    "sujet": 4,
+    "relation": 4,
+    "objet": 5,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 10,
+  "fields": {
+    "version": 2,
+    "sujet": 1,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 11,
+  "fields": {
+    "version": 2,
+    "sujet": 2,
+    "relation": 2,
+    "objet": 3,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 12,
+  "fields": {
+    "version": 2,
+    "sujet": 5,
+    "relation": 6,
+    "objet": null,
+    "valeur": "1.2",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 13,
+  "fields": {
+    "version": 2,
+    "sujet": 5,
+    "relation": 7,
+    "objet": null,
+    "valeur": "0.8",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 14,
+  "fields": {
+    "version": 2,
+    "sujet": 5,
+    "relation": 5,
+    "objet": null,
+    "valeur": "3",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 15,
+  "fields": {
+    "version": 3,
+    "sujet": 32,
+    "relation": 8,
+    "objet": 40,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 16,
+  "fields": {
+    "version": 3,
+    "sujet": 44,
+    "relation": 7,
+    "objet": null,
+    "valeur": "0.5",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 17,
+  "fields": {
+    "version": 3,
+    "sujet": 18,
+    "relation": 9,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 18,
+  "fields": {
+    "version": 3,
+    "sujet": 5,
+    "relation": 5,
+    "objet": null,
+    "valeur": "3",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 19,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 4,
+    "objet": 5,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 20,
+  "fields": {
+    "version": 3,
+    "sujet": 47,
+    "relation": 10,
+    "objet": 48,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 21,
+  "fields": {
+    "version": 3,
+    "sujet": 17,
+    "relation": 11,
+    "objet": null,
+    "valeur": "bimodal",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 22,
+  "fields": {
+    "version": 3,
+    "sujet": 56,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 23,
+  "fields": {
+    "version": 3,
+    "sujet": 65,
+    "relation": 10,
+    "objet": 64,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 24,
+  "fields": {
+    "version": 3,
+    "sujet": 50,
+    "relation": 1,
+    "objet": 8,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 25,
+  "fields": {
+    "version": 3,
+    "sujet": 1,
+    "relation": 1,
+    "objet": 2,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 26,
+  "fields": {
+    "version": 3,
+    "sujet": 45,
+    "relation": 7,
+    "objet": null,
+    "valeur": "0.6",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 27,
+  "fields": {
+    "version": 3,
+    "sujet": 47,
+    "relation": 1,
+    "objet": 2,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 28,
+  "fields": {
+    "version": 3,
+    "sujet": 59,
+    "relation": 10,
+    "objet": 60,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 29,
+  "fields": {
+    "version": 3,
+    "sujet": 14,
+    "relation": 2,
+    "objet": 17,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 30,
+  "fields": {
+    "version": 3,
+    "sujet": 31,
+    "relation": 12,
+    "objet": 6,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 31,
+  "fields": {
+    "version": 3,
+    "sujet": 12,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 32,
+  "fields": {
+    "version": 3,
+    "sujet": 52,
+    "relation": 10,
+    "objet": 63,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 33,
+  "fields": {
+    "version": 3,
+    "sujet": 53,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 34,
+  "fields": {
+    "version": 3,
+    "sujet": 10,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 35,
+  "fields": {
+    "version": 3,
+    "sujet": 52,
+    "relation": 1,
+    "objet": 7,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 36,
+  "fields": {
+    "version": 3,
+    "sujet": 54,
+    "relation": 10,
+    "objet": 55,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 37,
+  "fields": {
+    "version": 3,
+    "sujet": 18,
+    "relation": 11,
+    "objet": null,
+    "valeur": "unimodal",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 38,
+  "fields": {
+    "version": 3,
+    "sujet": 35,
+    "relation": 12,
+    "objet": 7,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 39,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 14,
+    "objet": 16,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 40,
+  "fields": {
+    "version": 3,
+    "sujet": 47,
+    "relation": 10,
+    "objet": 1,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 41,
+  "fields": {
+    "version": 3,
+    "sujet": 48,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 42,
+  "fields": {
+    "version": 3,
+    "sujet": 60,
+    "relation": 10,
+    "objet": 61,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 43,
+  "fields": {
+    "version": 3,
+    "sujet": 66,
+    "relation": 15,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 44,
+  "fields": {
+    "version": 3,
+    "sujet": 65,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 45,
+  "fields": {
+    "version": 3,
+    "sujet": 46,
+    "relation": 7,
+    "objet": null,
+    "valeur": "0.4",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 46,
+  "fields": {
+    "version": 3,
+    "sujet": 15,
+    "relation": 16,
+    "objet": 39,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 47,
+  "fields": {
+    "version": 3,
+    "sujet": 65,
+    "relation": 1,
+    "objet": 6,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 48,
+  "fields": {
+    "version": 3,
+    "sujet": 36,
+    "relation": 12,
+    "objet": 7,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 49,
+  "fields": {
+    "version": 3,
+    "sujet": 13,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 50,
+  "fields": {
+    "version": 3,
+    "sujet": 50,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 51,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 4,
+    "objet": 45,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 52,
+  "fields": {
+    "version": 3,
+    "sujet": 34,
+    "relation": 12,
+    "objet": 7,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 53,
+  "fields": {
+    "version": 3,
+    "sujet": 41,
+    "relation": 17,
+    "objet": null,
+    "valeur": "P / (Kc x ETP)",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 54,
+  "fields": {
+    "version": 3,
+    "sujet": 46,
+    "relation": 5,
+    "objet": null,
+    "valeur": "4",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 55,
+  "fields": {
+    "version": 3,
+    "sujet": 53,
+    "relation": 1,
+    "objet": 13,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 56,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 18,
+    "objet": 27,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 57,
+  "fields": {
+    "version": 3,
+    "sujet": 17,
+    "relation": 19,
+    "objet": null,
+    "valeur": "mars",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 58,
+  "fields": {
+    "version": 3,
+    "sujet": 6,
+    "relation": 2,
+    "objet": 16,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 59,
+  "fields": {
+    "version": 3,
+    "sujet": 44,
+    "relation": 5,
+    "objet": null,
+    "valeur": "1",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 60,
+  "fields": {
+    "version": 3,
+    "sujet": 51,
+    "relation": 10,
+    "objet": 50,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 61,
+  "fields": {
+    "version": 3,
+    "sujet": 12,
+    "relation": 2,
+    "objet": 3,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 62,
+  "fields": {
+    "version": 3,
+    "sujet": 60,
+    "relation": 1,
+    "objet": 10,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 63,
+  "fields": {
+    "version": 3,
+    "sujet": 59,
+    "relation": 10,
+    "objet": 53,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 64,
+  "fields": {
+    "version": 3,
+    "sujet": 5,
+    "relation": 20,
+    "objet": null,
+    "valeur": "4",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 65,
+  "fields": {
+    "version": 3,
+    "sujet": 29,
+    "relation": 21,
+    "objet": 38,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 66,
+  "fields": {
+    "version": 3,
+    "sujet": 11,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 67,
+  "fields": {
+    "version": 3,
+    "sujet": 56,
+    "relation": 10,
+    "objet": 57,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 68,
+  "fields": {
+    "version": 3,
+    "sujet": 28,
+    "relation": 21,
+    "objet": 30,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 69,
+  "fields": {
+    "version": 3,
+    "sujet": 6,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 70,
+  "fields": {
+    "version": 3,
+    "sujet": 2,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 71,
+  "fields": {
+    "version": 3,
+    "sujet": 41,
+    "relation": 22,
+    "objet": 42,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 72,
+  "fields": {
+    "version": 3,
+    "sujet": 16,
+    "relation": 9,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 73,
+  "fields": {
+    "version": 3,
+    "sujet": 18,
+    "relation": 19,
+    "objet": null,
+    "valeur": "juin",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 74,
+  "fields": {
+    "version": 3,
+    "sujet": 55,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 75,
+  "fields": {
+    "version": 3,
+    "sujet": 63,
+    "relation": 10,
+    "objet": 54,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 76,
+  "fields": {
+    "version": 3,
+    "sujet": 14,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 77,
+  "fields": {
+    "version": 3,
+    "sujet": 62,
+    "relation": 10,
+    "objet": 58,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 78,
+  "fields": {
+    "version": 3,
+    "sujet": 22,
+    "relation": 18,
+    "objet": 26,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 79,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 4,
+    "objet": 44,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 80,
+  "fields": {
+    "version": 3,
+    "sujet": 37,
+    "relation": 12,
+    "objet": 7,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 81,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 4,
+    "objet": 46,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 82,
+  "fields": {
+    "version": 3,
+    "sujet": 21,
+    "relation": 14,
+    "objet": 3,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 83,
+  "fields": {
+    "version": 3,
+    "sujet": 59,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 84,
+  "fields": {
+    "version": 3,
+    "sujet": 61,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 85,
+  "fields": {
+    "version": 3,
+    "sujet": 63,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 86,
+  "fields": {
+    "version": 3,
+    "sujet": 61,
+    "relation": 1,
+    "objet": 10,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 87,
+  "fields": {
+    "version": 3,
+    "sujet": 49,
+    "relation": 1,
+    "objet": 12,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 88,
+  "fields": {
+    "version": 3,
+    "sujet": 3,
+    "relation": 19,
+    "objet": null,
+    "valeur": "mars",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 89,
+  "fields": {
+    "version": 3,
+    "sujet": 19,
+    "relation": 11,
+    "objet": null,
+    "valeur": "unimodal",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 90,
+  "fields": {
+    "version": 3,
+    "sujet": 19,
+    "relation": 9,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 91,
+  "fields": {
+    "version": 3,
+    "sujet": 16,
+    "relation": 11,
+    "objet": null,
+    "valeur": "unimodal",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 92,
+  "fields": {
+    "version": 3,
+    "sujet": 44,
+    "relation": 6,
+    "objet": null,
+    "valeur": "0.3",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 93,
+  "fields": {
+    "version": 3,
+    "sujet": 4,
+    "relation": 14,
+    "objet": 3,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 94,
+  "fields": {
+    "version": 3,
+    "sujet": 46,
+    "relation": 6,
+    "objet": null,
+    "valeur": "0.9",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 95,
+  "fields": {
+    "version": 3,
+    "sujet": 64,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 96,
+  "fields": {
+    "version": 3,
+    "sujet": 45,
+    "relation": 20,
+    "objet": null,
+    "valeur": "4",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 97,
+  "fields": {
+    "version": 3,
+    "sujet": 2,
+    "relation": 2,
+    "objet": 3,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 98,
+  "fields": {
+    "version": 3,
+    "sujet": 24,
+    "relation": 14,
+    "objet": 18,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 99,
+  "fields": {
+    "version": 3,
+    "sujet": 51,
+    "relation": 10,
+    "objet": 52,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 100,
+  "fields": {
+    "version": 3,
+    "sujet": 62,
+    "relation": 1,
+    "objet": 9,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 101,
+  "fields": {
+    "version": 3,
+    "sujet": 55,
+    "relation": 1,
+    "objet": 14,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 102,
+  "fields": {
+    "version": 3,
+    "sujet": 23,
+    "relation": 14,
+    "objet": 18,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 103,
+  "fields": {
+    "version": 3,
+    "sujet": 60,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 104,
+  "fields": {
+    "version": 3,
+    "sujet": 45,
+    "relation": 6,
+    "objet": null,
+    "valeur": "0.75",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 105,
+  "fields": {
+    "version": 3,
+    "sujet": 10,
+    "relation": 2,
+    "objet": 19,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 106,
+  "fields": {
+    "version": 3,
+    "sujet": 64,
+    "relation": 1,
+    "objet": 6,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 107,
+  "fields": {
+    "version": 3,
+    "sujet": 1,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 108,
+  "fields": {
+    "version": 3,
+    "sujet": 8,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 109,
+  "fields": {
+    "version": 3,
+    "sujet": 5,
+    "relation": 23,
+    "objet": null,
+    "valeur": "forte",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 110,
+  "fields": {
+    "version": 3,
+    "sujet": 24,
+    "relation": 18,
+    "objet": 27,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 111,
+  "fields": {
+    "version": 3,
+    "sujet": 59,
+    "relation": 1,
+    "objet": 13,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 112,
+  "fields": {
+    "version": 3,
+    "sujet": 54,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 113,
+  "fields": {
+    "version": 3,
+    "sujet": 49,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 114,
+  "fields": {
+    "version": 3,
+    "sujet": 57,
+    "relation": 1,
+    "objet": 11,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 115,
+  "fields": {
+    "version": 3,
+    "sujet": 52,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 116,
+  "fields": {
+    "version": 3,
+    "sujet": 64,
+    "relation": 10,
+    "objet": 51,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 117,
+  "fields": {
+    "version": 3,
+    "sujet": 66,
+    "relation": 24,
+    "objet": 41,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 118,
+  "fields": {
+    "version": 3,
+    "sujet": 65,
+    "relation": 10,
+    "objet": 56,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 119,
+  "fields": {
+    "version": 3,
+    "sujet": 5,
+    "relation": 7,
+    "objet": null,
+    "valeur": "0.8",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 120,
+  "fields": {
+    "version": 3,
+    "sujet": 13,
+    "relation": 2,
+    "objet": 19,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 121,
+  "fields": {
+    "version": 3,
+    "sujet": 62,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 122,
+  "fields": {
+    "version": 3,
+    "sujet": 8,
+    "relation": 2,
+    "objet": 17,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 123,
+  "fields": {
+    "version": 3,
+    "sujet": 54,
+    "relation": 1,
+    "objet": 14,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 124,
+  "fields": {
+    "version": 3,
+    "sujet": 20,
+    "relation": 18,
+    "objet": 25,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 125,
+  "fields": {
+    "version": 3,
+    "sujet": 48,
+    "relation": 10,
+    "objet": 49,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 126,
+  "fields": {
+    "version": 3,
+    "sujet": 3,
+    "relation": 11,
+    "objet": null,
+    "valeur": "unimodal",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 127,
+  "fields": {
+    "version": 3,
+    "sujet": 48,
+    "relation": 1,
+    "objet": 12,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 128,
+  "fields": {
+    "version": 3,
+    "sujet": 17,
+    "relation": 9,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 129,
+  "fields": {
+    "version": 3,
+    "sujet": 47,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 130,
+  "fields": {
+    "version": 3,
+    "sujet": 46,
+    "relation": 20,
+    "objet": null,
+    "valeur": "3",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 131,
+  "fields": {
+    "version": 3,
+    "sujet": 56,
+    "relation": 1,
+    "objet": 11,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 132,
+  "fields": {
+    "version": 3,
+    "sujet": 58,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 133,
+  "fields": {
+    "version": 3,
+    "sujet": 56,
+    "relation": 10,
+    "objet": 58,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 134,
+  "fields": {
+    "version": 3,
+    "sujet": 16,
+    "relation": 19,
+    "objet": null,
+    "valeur": "mai",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 135,
+  "fields": {
+    "version": 3,
+    "sujet": 45,
+    "relation": 5,
+    "objet": null,
+    "valeur": "2",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 136,
+  "fields": {
+    "version": 3,
+    "sujet": 23,
+    "relation": 18,
+    "objet": 27,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 137,
+  "fields": {
+    "version": 3,
+    "sujet": 33,
+    "relation": 12,
+    "objet": 2,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 138,
+  "fields": {
+    "version": 3,
+    "sujet": 61,
+    "relation": 10,
+    "objet": 1,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 139,
+  "fields": {
+    "version": 3,
+    "sujet": 57,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 140,
+  "fields": {
+    "version": 3,
+    "sujet": 58,
+    "relation": 1,
+    "objet": 9,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 141,
+  "fields": {
+    "version": 3,
+    "sujet": 21,
+    "relation": 18,
+    "objet": 25,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 142,
+  "fields": {
+    "version": 3,
+    "sujet": 7,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 143,
+  "fields": {
+    "version": 3,
+    "sujet": 19,
+    "relation": 19,
+    "objet": null,
+    "valeur": "mars",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 144,
+  "fields": {
+    "version": 3,
+    "sujet": 9,
+    "relation": 13,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 145,
+  "fields": {
+    "version": 3,
+    "sujet": 9,
+    "relation": 2,
+    "objet": 18,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 146,
+  "fields": {
+    "version": 3,
+    "sujet": 43,
+    "relation": 25,
+    "objet": 29,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 147,
+  "fields": {
+    "version": 3,
+    "sujet": 11,
+    "relation": 2,
+    "objet": 18,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 148,
+  "fields": {
+    "version": 3,
+    "sujet": 51,
+    "relation": 1,
+    "objet": 8,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 149,
+  "fields": {
+    "version": 3,
+    "sujet": 44,
+    "relation": 20,
+    "objet": null,
+    "valeur": "2",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 150,
+  "fields": {
+    "version": 3,
+    "sujet": 51,
+    "relation": 3,
+    "objet": 4,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 151,
+  "fields": {
+    "version": 3,
+    "sujet": 63,
+    "relation": 1,
+    "objet": 7,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 152,
+  "fields": {
+    "version": 3,
+    "sujet": 42,
+    "relation": 25,
+    "objet": 28,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 153,
+  "fields": {
+    "version": 3,
+    "sujet": 41,
+    "relation": 22,
+    "objet": 43,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 154,
+  "fields": {
+    "version": 3,
+    "sujet": 22,
+    "relation": 14,
+    "objet": 17,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 155,
+  "fields": {
+    "version": 3,
+    "sujet": 3,
+    "relation": 9,
+    "objet": 15,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 156,
+  "fields": {
+    "version": 3,
+    "sujet": 7,
+    "relation": 2,
+    "objet": 17,
+    "valeur": "",
+    "source": "",
+    "fictive": false
+  }
+},
+{
+  "model": "graphe.fait",
+  "pk": 157,
+  "fields": {
+    "version": 3,
+    "sujet": 5,
+    "relation": 6,
+    "objet": null,
+    "valeur": "1.2",
+    "source": "",
+    "fictive": false
+  }
+}
+]

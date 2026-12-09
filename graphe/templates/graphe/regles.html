@@ -1,0 +1,127 @@
+{% extends "graphe/base.html" %}
+
+{% block titre %}
+Règles de contrôle - AACKG
+{% endblock %}
+
+{% block contenu %}
+
+<section class="section-regles">
+
+    <div class="section-heading">
+        <h1>Règles de contrôle du graphe</h1>
+
+        <p>
+            Définition des contraintes de cohérence
+            applicables aux relations.
+        </p>
+
+        <p>
+            <strong>Graphe actif :</strong> {{ version }}
+        </p>
+    </div>
+
+    <div class="actions-regles">
+
+        {% if perms.graphe.add_regle %}
+
+            <a class="bouton"
+            href="{% url 'graphe:regle_creer' %}">
+                Nouvelle règle
+            </a>
+
+        {% endif %}
+
+        <a
+            href="{% url 'graphe:rapport_validation' version.code %}"
+            class="btn-reset"
+        >
+            Rapport de validation du graphe actif
+        </a>
+
+        <a
+            href="{% url 'graphe:exporter_regles_shacl' %}"
+            class="btn-reset"
+        >
+            Exporter en SHACL/Turtle
+        </a>
+
+    </div>
+
+    <div class="table-responsive">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Relation</th>
+                    <th>Type du sujet</th>
+                    <th>Type de l'objet</th>
+                    <th>Maximum d'objets</th>
+                    <th>État</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for regle in regles %}
+
+                <tr>
+                    <td>{{ regle.relation.libelle }}</td>
+
+                    <td>{{ regle.type_sujet.libelle }}</td>
+
+                    <td>{{ regle.type_objet.libelle }}</td>
+
+                    <td>
+                        {% if regle.max_objets is not None %}
+                            {{ regle.max_objets }}
+                        {% else %}
+                            Non limité
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if regle.active %}
+                            <span class="statut-actif">Active</span>
+                        {% else %}
+                            <span class="statut-inactif">Inactive</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <form
+                            method="post"
+                            action="{% url 'graphe:regle_supprimer' regle.pk %}"
+                            onsubmit="return confirm('Supprimer cette règle ?');"
+                        >
+                            {% csrf_token %}
+
+                            <button
+                                type="submit"
+                                class="bouton-danger"
+                            >
+                                Supprimer
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+
+                {% empty %}
+
+                <tr>
+                    <td colspan="6">
+                        Aucune règle de contrôle enregistrée.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

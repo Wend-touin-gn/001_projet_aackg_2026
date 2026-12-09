@@ -1,0 +1,23 @@
+{% extends "graphe/base.html" %} {% block titre %}Page introuvable -
+AACKG{%endblock%} {% block contenu %}
+
+<section class="page-404">
+  <div class="page-404-content">
+    <h1>404</h1>
+
+    <h2>Page introuvable</h2>
+
+    <p>
+      La ressource demandée n'existe pas ou n'est pas accessible dans le graphe
+      actif.
+    </p>
+
+    <div class="actions-404">
+      <a href="{% url 'graphe:entites' %}"> Explorer les entités </a>
+
+      <a href="{% url 'graphe:accueil' %}"> Retour à l'accueil </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

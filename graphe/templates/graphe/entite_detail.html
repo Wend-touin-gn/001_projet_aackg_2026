@@ -1,0 +1,161 @@
+{% extends "graphe/base.html" %} {% load relation_labels %} {% block titre %}{{
+e.nom }} - AACKG{%endblock%} {% block contenu %}
+
+<section class="fiche-entite">
+  <!-- EN-TETE -->
+  <div class="fiche-header">
+    <div>
+      <h1>{{ e.nom }}</h1>
+
+      <p class="entite-type">
+        {{ e.type.libelle }} {% if e.fictive %}
+        <span class="badge-fictive">Fictive</span>
+        {% endif %}
+      </p>
+    </div>
+
+    <a href="{% url 'graphe:entites' %}" class="btn-retour">
+      Retour aux entités
+    </a>
+  </div>
+
+  <!-- INFORMATIONS -->
+  <div class="fiche-card">
+    <h2>Informations générales</h2>
+
+    <table class="fiche-informations">
+      <tbody>
+        <tr>
+          <th>Nom</th>
+          <td>{{ e.nom }}</td>
+        </tr>
+
+        <tr>
+          <th>Type</th>
+          <td>{{ e.type.libelle }}</td>
+        </tr>
+
+        <tr>
+          <th>Identifiant</th>
+          <td>{{ e.pk }}</td>
+        </tr>
+
+        <tr>
+          <th>URI</th>
+          <td>
+            {% if e.uri %}
+            <a href="{{ e.uri }}" target="_blank" rel="noopener noreferrer">
+              {{ e.uri }}
+            </a>
+            {% else %} Non renseignée {% endif %}
+          </td>
+        </tr>
+
+        <tr>
+          <th>Version du graphe</th>
+          <td>{{ version }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- FAITS SORTANTS -->
+  <div class="fiche-card">
+    <h2>Faits sortants</h2>
+
+    <p class="section-description">
+      Les faits dans lesquels cette entité est le sujet.
+    </p>
+
+    {% if sortants %}
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Relation</th>
+            <th>Objet</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for f in sortants %}
+
+          <tr>
+            <td>{{ f.relation|relation_label }}</td>
+
+            <td>
+              {% if f.objet %}
+
+              <a href="{% url 'graphe:entite' f.objet.pk %}">
+                {{ f.objet.nom }}
+              </a>
+
+              {% elif f.valeur %} {{ f.valeur }} {% else %} - {% endif %}
+            </td>
+
+            <td>{{ f.source|default:"-" }}</td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+
+    <p>Aucun fait sortant pour cette entité.</p>
+
+    {% endif %}
+  </div>
+
+  <!-- FAITS ENTRANTS -->
+  <div class="fiche-card">
+    <h2>Faits entrants</h2>
+
+    <p class="section-description">
+      Les faits dans lesquels cette entité apparaît comme objet.
+    </p>
+
+    {% if entrants %}
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Sujet</th>
+            <th>Relation</th>
+            <th>Source</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for f in entrants %}
+
+          <tr>
+            <td>
+              <a href="{% url 'graphe:entite' f.sujet.pk %}">
+                {{ f.sujet.nom }}
+              </a>
+            </td>
+
+            <td>{{ f.relation|relation_label }}</td>
+
+            <td>{{ f.source|default:"-" }}</td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+
+    {% else %}
+
+    <p>Aucun fait entrant pour cette entité.</p>
+
+    {% endif %}
+  </div>
+</section>
+
+{% endblock %}

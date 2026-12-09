@@ -1,0 +1,55 @@
+
+{% extends "graphe/base.html" %}
+
+{% block titre %}
+Connexion - AACKG
+{% endblock %}
+
+{% block contenu %}
+
+<div class="page-container">
+
+    <div class="page-header">
+        <h1>Connexion</h1>
+        <p>Accédez à votre espace AACKG.</p>
+    </div>
+
+    <div class="card" style="max-width: 500px; margin: 30px auto;">
+
+        {% if form.errors %}
+            <div class="message erreur">
+                Identifiant ou mot de passe incorrect.
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="{{ form.username.id_for_label }}">
+                    Nom d'utilisateur
+                </label>
+                {{ form.username }}
+            </div>
+
+            <div class="form-group">
+                <label for="{{ form.password.id_for_label }}">
+                    Mot de passe
+                </label>
+                {{ form.password }}
+            </div>
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <button type="submit" class="bouton">
+                Se connecter
+            </button>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

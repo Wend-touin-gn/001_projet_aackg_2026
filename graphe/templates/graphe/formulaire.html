@@ -1,0 +1,77 @@
+{% extends "graphe/base.html" %}
+
+{% block titre %}
+{{ titre }} - AACKG
+{% endblock %}
+
+{% block contenu %}
+
+<section class="formulaire-page">
+
+    <div class="section-heading">
+        <h1>{{ titre }}</h1>
+
+        <p>
+            Définissez les types attendus et les contraintes
+            de la relation.
+        </p>
+    </div>
+
+    <div class="formulaire-card">
+
+        <form method="post" novalidate>
+
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="erreurs-generales">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+
+                <div class="formulaire-champ">
+
+                    {{ field.label_tag }}
+
+                    {{ field }}
+
+                    {% if field.help_text %}
+                        <small class="aide-champ">
+                            {{ field.help_text }}
+                        </small>
+                    {% endif %}
+
+                    {% for error in field.errors %}
+                        <p class="erreur-champ">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
+
+                </div>
+
+            {% endfor %}
+
+            <div class="actions-formulaire">
+
+                <button type="submit" class="bouton">
+                    Enregistrer la règle
+                </button>
+
+                <a
+                    href="{% url 'graphe:regles' %}"
+                    class="btn-reset"
+                >
+                    Annuler
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

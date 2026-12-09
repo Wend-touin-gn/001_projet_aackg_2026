@@ -1,0 +1,1493 @@
+
+{% extends "graphe/base.html" %}
+
+{% block contenu %}
+
+<div class="aackg-network">
+
+    <!-- EN-TÊTE -->
+    <header class="an-header">
+        <div>
+            <h1>Visualisation du graphe</h1>
+            <p>
+                Exploration interactive des entités et des relations
+                de la base de connaissances.
+            </p>
+        </div>
+
+        <div class="an-version">
+            <span>Version active</span>
+            <strong id="an-version">
+                {% if version %}
+                    {{ version.code }}
+                {% else %}
+                    Non définie
+                {% endif %}
+            </strong>
+        </div>
+    </header>
+
+
+    <!-- BARRE D'OUTILS -->
+    <section class="an-toolbar">
+
+        <div class="an-search">
+            <input
+                type="search"
+                id="an-search"
+                placeholder="Rechercher une entité..."
+            >
+
+            <button type="button" id="an-search-btn">
+                Rechercher
+            </button>
+        </div>
+
+        <div class="an-filters">
+
+            <select id="an-type-filter">
+                <option value="">Tous les types</option>
+            </select>
+
+            <select id="an-relation-filter">
+                <option value="">Toutes les relations</option>
+            </select>
+
+            <label class="an-toggle">
+                <input
+                    type="checkbox"
+                    id="an-label-toggle"
+                >
+                Libellés
+            </label>
+
+        </div>
+
+        <div class="an-actions">
+
+            <button
+                type="button"
+                class="an-secondary"
+                id="an-fit"
+            >
+                Ajuster
+            </button>
+
+            <button
+                type="button"
+                id="an-refresh"
+            >
+                Actualiser
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- INDICATEURS -->
+    <section class="an-stats">
+
+        <div class="an-stat">
+            <span>Entités</span>
+            <strong id="an-count-nodes">0</strong>
+        </div>
+
+        <div class="an-stat">
+            <span>Relations</span>
+            <strong id="an-count-edges">0</strong>
+        </div>
+
+        <div class="an-stat">
+            <span>Empreinte</span>
+            <strong id="an-fingerprint">-</strong>
+        </div>
+
+        <div class="an-stat">
+            <span>État de la version</span>
+            <strong id="an-status">-</strong>
+        </div>
+
+    </section>
+
+
+    <!-- MESSAGE DE CHARGEMENT -->
+    <div id="an-message" class="an-message">
+        Chargement du graphe...
+    </div>
+
+
+    <!-- ZONE PRINCIPALE -->
+    <section class="an-workspace">
+
+        <div class="an-canvas-panel">
+
+            <div class="an-canvas-heading">
+                <strong>Représentation du réseau</strong>
+                <span>Déplacer les nœuds avec la souris</span>
+            </div>
+
+            <div id="an-network"></div>
+
+        </div>
+
+
+        <!-- PANNEAU DE DÉTAILS -->
+        <aside class="an-inspector">
+
+            <h3>Explorateur</h3>
+
+            <div id="an-details">
+
+                <p>
+                    Sélectionne une entité ou une relation
+                    pour consulter ses informations.
+                </p>
+
+            </div>
+
+        </aside>
+
+    </section>
+
+
+    <!-- LÉGENDE -->
+    <section class="an-legend-panel">
+
+        <strong>Légende des types d'entités</strong>
+
+        <div id="an-legend"></div>
+
+        <div class="an-legend-note">
+            <span class="an-dot"></span>
+            Entité réelle
+
+            <span class="an-dot an-dot-fictive"></span>
+            Entité fictive
+
+            <span class="an-line"></span>
+            Relation fictive : trait pointillé
+        </div>
+
+    </section>
+
+</div>
+
+
+<style>
+
+.aackg-network {
+    color: #263445;
+    width: 100%;
+}
+
+.an-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.an-header h1 {
+    margin: 0 0 7px;
+}
+
+.an-header p {
+    margin: 0;
+    color: #718096;
+    font-size: 14px;
+}
+
+.an-version {
+    background: #edf4fb;
+    padding: 12px 18px;
+    border-radius: 9px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.an-version span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.an-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 17px;
+}
+
+.an-search,
+.an-filters,
+.an-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.aackg-network input,
+.aackg-network select {
+    border: 1px solid #d8e0e9;
+    border-radius: 7px;
+    padding: 10px 12px;
+    min-height: 38px;
+    background: white;
+    color: #263445;
+}
+
+.an-search input {
+    width: 240px;
+}
+
+.aackg-network button {
+    background: #164c7e;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 14px;
+    cursor: pointer;
+    min-height: 38px;
+}
+
+.aackg-network button:hover {
+    background: #23669f;
+}
+
+.aackg-network button.an-secondary {
+    background: #e9eff6;
+    color: #31516e;
+}
+
+.aackg-network button.an-secondary:hover {
+    background: #dce7f2;
+}
+
+.an-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #526477;
+    white-space: nowrap;
+}
+
+.an-toggle input {
+    min-height: auto;
+}
+
+.an-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.an-stat {
+    border: 1px solid #e1e8f0;
+    border-radius: 9px;
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    background: white;
+}
+
+.an-stat span {
+    font-size: 12px;
+    color: #718096;
+}
+
+.an-stat strong {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.an-stat:nth-child(3) strong {
+    font-size: 12px;
+}
+
+.an-message {
+    margin: 10px 0;
+    font-size: 13px;
+    color: #64748b;
+    min-height: 20px;
+}
+
+.an-workspace {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 275px;
+    gap: 14px;
+    align-items: stretch;
+}
+
+.an-canvas-panel {
+    border: 1px solid #dce4ed;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #fbfdff;
+    min-width: 0;
+}
+
+.an-canvas-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-bottom: 1px solid #e2e8f0;
+    background: white;
+}
+
+.an-canvas-heading span {
+    font-size: 12px;
+    color: #718096;
+}
+
+#an-network {
+    width: 100%;
+    height: 650px;
+}
+
+.an-inspector {
+    border: 1px solid #e1e8f0;
+    border-radius: 10px;
+    padding: 16px;
+    background: white;
+    min-width: 0;
+    overflow-y: auto;
+    max-height: 700px;
+}
+
+.an-inspector h3 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.an-empty {
+    font-size: 13px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+.an-detail-section {
+    margin-top: 18px;
+}
+
+.an-detail-section h4 {
+    font-size: 13px;
+    margin: 0 0 8px;
+    color: #164c7e;
+}
+
+.an-detail-line {
+    font-size: 13px;
+    line-height: 1.5;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.an-detail-line strong {
+    color: #526477;
+}
+
+.an-item {
+    background: #f5f8fc;
+    padding: 9px;
+    margin: 7px 0;
+    border-radius: 6px;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.an-legend-panel {
+    border: 1px solid #e1e8f0;
+    border-radius: 9px;
+    margin-top: 14px;
+    padding: 14px;
+    background: white;
+}
+
+.an-legend-panel > strong {
+    font-size: 13px;
+}
+
+#an-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 12px;
+}
+
+.an-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    color: #526477;
+}
+
+.an-legend-color {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.an-legend-note {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    align-items: center;
+    margin-top: 15px;
+    color: #718096;
+    font-size: 11px;
+}
+
+.an-dot {
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background: #4a90d9;
+}
+
+.an-dot-fictive {
+    background: #e4a23a;
+    outline: 2px dashed #a66b12;
+}
+
+.an-line {
+    height: 0;
+    width: 22px;
+    border-top: 2px dashed #9aa8b8;
+}
+
+@media (max-width: 1050px) {
+
+    .an-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .an-inspector {
+        max-height: none;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .an-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #an-network {
+        height: 500px;
+    }
+
+    .an-search input {
+        width: 100%;
+    }
+
+    .an-search {
+        width: 100%;
+    }
+
+    .an-search button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+
+<!-- VIS NETWORK -->
+<script src="https://unpkg.com/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const API_URL = "{% url 'graphe:api_visualisation_graphe' %}";
+
+    const conteneur = document.getElementById("an-network");
+
+    const message = document.getElementById("an-message");
+
+    const details = document.getElementById("an-details");
+
+    const recherche = document.getElementById("an-search");
+
+    const filtreType = document.getElementById("an-type-filter");
+
+    const filtreRelation = document.getElementById("an-relation-filter");
+
+    const afficherLabels = document.getElementById("an-label-toggle");
+
+    let network = null;
+
+    let noeuds = null;
+
+    let aretes = null;
+
+    let tousLesNoeuds = [];
+
+    let toutesLesAretes = [];
+
+    let typesEntites = [];
+
+    let relations = [];
+
+
+    // ------------------------------------------------
+    // 1. COULEURS DES TYPES
+    // ------------------------------------------------
+
+    const palette = [
+        "#4A90D9",
+        "#3E9B72",
+        "#E4A23A",
+        "#9267C6",
+        "#D66A6A",
+        "#299C9C",
+        "#75869A",
+        "#C17A4B",
+        "#6574CD",
+        "#BD6B9C",
+        "#5B9EA6",
+        "#849A45"
+    ];
+
+
+    function couleurType(type) {
+
+        let somme = 0;
+
+        for (let i = 0; i < type.length; i++) {
+            somme = (somme * 31 + type.charCodeAt(i)) >>> 0;
+        }
+
+        return palette[somme % palette.length];
+
+    }
+
+
+    // ------------------------------------------------
+    // 2. PRÉPARATION DES NŒUDS ET DES ARÊTES
+    // ------------------------------------------------
+
+    function preparerNoeud(n) {
+
+        const couleur = couleurType(n.type_libelle);
+
+        return {
+
+            id: n.id,
+
+            label: n.label,
+
+            group: n.type,
+
+            title:
+                "Nom : " + n.label +
+                "\nType : " + n.type_libelle +
+                "\nFictive : " + (n.fictive ? "Oui" : "Non"),
+
+            color: {
+
+                background: couleur,
+
+                border: n.fictive ? "#A66B12" : "#FFFFFF",
+
+                highlight: {
+                    background: "#F7CD79",
+                    border: "#A66B12"
+                }
+
+            },
+
+            borderWidth: n.fictive ? 3 : 1,
+
+            shapeProperties: {
+                borderDashes: n.fictive ? [5, 4] : false
+            },
+
+            size: 20,
+
+            font: {
+                size: 13,
+                color: "#263445"
+            }
+
+        };
+
+    }
+
+
+    function preparerArete(a) {
+
+        return {
+
+            id: a.id,
+
+            from: a.from,
+
+            to: a.to,
+
+            label: afficherLabels.checked
+                ? a.relation_libelle
+                : "",
+
+            title:
+                "Relation : " + a.relation_libelle +
+                "\nCode : " + a.relation +
+                "\nSource : " + (a.source || "Non renseignée"),
+
+            arrows: {
+                to: {
+                    enabled: true,
+                    scaleFactor: 0.7
+                }
+            },
+
+            color: {
+                color: "#9AA8B8",
+                highlight: "#164C7E"
+            },
+
+            dashes: a.fictive,
+
+            font: {
+                size: 10,
+                align: "middle",
+                background: "#FFFFFF"
+            }
+
+        };
+
+    }
+
+
+    // ------------------------------------------------
+    // 3. CRÉATION DES FILTRES
+    // ------------------------------------------------
+
+    function remplirFiltres() {
+
+        filtreType.innerHTML =
+            '<option value="">Tous les types</option>';
+
+        filtreRelation.innerHTML =
+            '<option value="">Toutes les relations</option>';
+
+
+        typesEntites.forEach(t => {
+
+            const option = document.createElement("option");
+
+            option.value = t.code;
+
+            option.textContent = t.libelle;
+
+            filtreType.appendChild(option);
+
+        });
+
+
+        relations.forEach(r => {
+
+            const option = document.createElement("option");
+
+            option.value = r.code;
+
+            option.textContent = r.libelle;
+
+            filtreRelation.appendChild(option);
+
+        });
+
+    }
+
+
+    // ------------------------------------------------
+    // 4. LÉGENDE
+    // ------------------------------------------------
+
+    function construireLegende() {
+
+        const legende = document.getElementById("an-legend");
+
+        legende.replaceChildren();
+
+        typesEntites.forEach(t => {
+
+            const ligne = document.createElement("div");
+
+            ligne.className = "an-legend-item";
+
+            const rond = document.createElement("span");
+
+            rond.className = "an-legend-color";
+
+            rond.style.backgroundColor = couleurType(t.libelle);
+
+            const texte = document.createElement("span");
+
+            texte.textContent = t.libelle;
+
+            ligne.append(rond, texte);
+
+            legende.appendChild(ligne);
+
+        });
+
+    }
+
+
+    // ------------------------------------------------
+    // 5. AFFICHER LES INFORMATIONS
+    // ------------------------------------------------
+
+    function ajouterLigne(parent, titre, valeur) {
+
+        const ligne = document.createElement("div");
+
+        ligne.className = "an-detail-line";
+
+        const strong = document.createElement("strong");
+
+        strong.textContent = titre + " : ";
+
+        const span = document.createElement("span");
+
+        span.textContent = valeur || "Non renseigné";
+
+        ligne.append(strong, span);
+
+        parent.appendChild(ligne);
+
+    }
+
+
+    function afficherDetailsEntite(id) {
+
+        const entite = tousLesNoeuds.find(n => n.id === id);
+
+        if (!entite) return;
+
+        details.replaceChildren();
+
+        const titre = document.createElement("h4");
+
+        titre.textContent = entite.label;
+
+        details.appendChild(titre);
+
+        ajouterLigne(details, "Type", entite.type_libelle);
+
+        ajouterLigne(details, "Identifiant", entite.id);
+
+        ajouterLigne(details, "URI", entite.uri);
+
+        ajouterLigne(
+            details,
+            "Entité fictive",
+            entite.fictive ? "Oui" : "Non"
+        );
+
+
+        // Relations entrantes et sortantes
+        const sortantes = toutesLesAretes.filter(
+            a => a.from === id
+        );
+
+        const entrantes = toutesLesAretes.filter(
+            a => a.to === id
+        );
+
+
+        function sectionRelations(nom, liste, sens) {
+
+            const section = document.createElement("div");
+
+            section.className = "an-detail-section";
+
+            const h4 = document.createElement("h4");
+
+            h4.textContent = nom + " (" + liste.length + ")";
+
+            section.appendChild(h4);
+
+            if (liste.length === 0) {
+
+                const p = document.createElement("p");
+
+                p.className = "an-empty";
+
+                p.textContent = "Aucune relation.";
+
+                section.appendChild(p);
+
+            }
+
+
+            liste.forEach(a => {
+
+                const item = document.createElement("div");
+
+                item.className = "an-item";
+
+                const partenaireId = sens === "sortante"
+                    ? a.to
+                    : a.from;
+
+                const partenaire = tousLesNoeuds.find(
+                    n => n.id === partenaireId
+                );
+
+                item.textContent =
+                    (sens === "sortante" ? "→ " : "← ") +
+                    a.relation_libelle +
+                    " : " +
+                    (partenaire ? partenaire.label : "Entité inconnue");
+
+                section.appendChild(item);
+
+            });
+
+            details.appendChild(section);
+
+        }
+
+
+        sectionRelations("Relations sortantes", sortantes, "sortante");
+
+        sectionRelations("Relations entrantes", entrantes, "entrante");
+
+
+        // Faits littéraux
+        const sectionLitteraux = document.createElement("div");
+
+        sectionLitteraux.className = "an-detail-section";
+
+        const titreLitteraux = document.createElement("h4");
+
+        titreLitteraux.textContent =
+            "Attributs et valeurs (" +
+            entite.faits_litteraux.length +
+            ")";
+
+        sectionLitteraux.appendChild(titreLitteraux);
+
+
+        if (entite.faits_litteraux.length === 0) {
+
+            const p = document.createElement("p");
+
+            p.className = "an-empty";
+
+            p.textContent = "Aucun fait littéral.";
+
+            sectionLitteraux.appendChild(p);
+
+        }
+
+
+        entite.faits_litteraux.forEach(f => {
+
+            const item = document.createElement("div");
+
+            item.className = "an-item";
+
+            item.textContent =
+                f.relation_libelle + " : " + f.valeur;
+
+            sectionLitteraux.appendChild(item);
+
+        });
+
+        details.appendChild(sectionLitteraux);
+
+    }
+
+
+    function afficherDetailsRelation(id) {
+
+        const relation = toutesLesAretes.find(a => a.id === id);
+
+        if (!relation) return;
+
+        details.replaceChildren();
+
+        const titre = document.createElement("h4");
+
+        titre.textContent = "Détail de la relation";
+
+        details.appendChild(titre);
+
+        ajouterLigne(details, "Code", relation.relation);
+
+        ajouterLigne(details, "Libellé", relation.relation_libelle);
+
+        ajouterLigne(details, "Source", relation.source);
+
+        ajouterLigne(
+            details,
+            "Relation fictive",
+            relation.fictive ? "Oui" : "Non"
+        );
+
+        const sujet = tousLesNoeuds.find(
+            n => n.id === relation.from
+        );
+
+        const objet = tousLesNoeuds.find(
+            n => n.id === relation.to
+        );
+
+        ajouterLigne(
+            details,
+            "Sujet",
+            sujet ? sujet.label : ""
+        );
+
+        ajouterLigne(
+            details,
+            "Objet",
+            objet ? objet.label : ""
+        );
+
+    }
+
+
+    // ------------------------------------------------
+    // 6. APPLIQUER LES FILTRES
+    // ------------------------------------------------
+
+    function appliquerFiltres() {
+
+        if (!network) return;
+
+        const typeChoisi = filtreType.value;
+
+        const relationChoisie = filtreRelation.value;
+
+
+        const visibles = tousLesNoeuds.filter(n => {
+
+            return !typeChoisi || n.type === typeChoisi;
+
+        });
+
+
+        const identifiantsVisibles = new Set(
+            visibles.map(n => n.id)
+        );
+
+
+        const aretesVisibles = toutesLesAretes.filter(a => {
+
+            const extremitesVisibles =
+                identifiantsVisibles.has(a.from) &&
+                identifiantsVisibles.has(a.to);
+
+            const bonneRelation =
+                !relationChoisie ||
+                a.relation === relationChoisie;
+
+            return extremitesVisibles && bonneRelation;
+
+        });
+
+
+        noeuds.clear();
+
+        noeuds.add(visibles.map(preparerNoeud));
+
+        aretes.clear();
+
+        aretes.add(aretesVisibles.map(preparerArete));
+
+
+        document.getElementById("an-count-nodes").textContent =
+            visibles.length;
+
+        document.getElementById("an-count-edges").textContent =
+            aretesVisibles.length;
+
+
+        details.innerHTML =
+            '<p class="an-empty">Sélectionne une entité ou une relation.</p>';
+
+    }
+
+
+    // ------------------------------------------------
+    // 7. RECHERCHER UNE ENTITÉ
+    // ------------------------------------------------
+
+    function rechercherEntite() {
+
+        const terme = recherche.value.trim().toLowerCase();
+
+        if (!terme || !network) return;
+
+
+        const resultat = tousLesNoeuds.find(n => {
+
+            return n.label.toLowerCase().includes(terme);
+
+        });
+
+
+        if (!resultat) {
+
+            message.textContent = "Aucune entité trouvée.";
+
+            return;
+
+        }
+
+
+        // Réinitialiser le filtre de type si nécessaire.
+        filtreType.value = "";
+
+        appliquerFiltres();
+
+
+        network.selectNodes([resultat.id]);
+
+        network.focus(resultat.id, {
+
+            scale: 1.5,
+
+            animation: {
+                duration: 700,
+                easingFunction: "easeInOutQuad"
+            }
+
+        });
+
+
+        afficherDetailsEntite(resultat.id);
+
+        message.textContent =
+            "Entité trouvée : " + resultat.label;
+
+    }
+
+
+    // ------------------------------------------------
+    // 8. CRÉER LE GRAPHE
+    // ------------------------------------------------
+
+    function construireGraphe() {
+
+        if (network) {
+
+            network.destroy();
+
+            network = null;
+
+        }
+
+
+        noeuds = new vis.DataSet(
+            tousLesNoeuds.map(preparerNoeud)
+        );
+
+        aretes = new vis.DataSet(
+            toutesLesAretes.map(preparerArete)
+        );
+
+
+        const donnees = {
+
+            nodes: noeuds,
+
+            edges: aretes
+
+        };
+
+
+        const options = {
+
+            autoResize: true,
+
+            nodes: {
+
+                shape: "dot",
+
+                scaling: {
+                    min: 15,
+                    max: 40
+                }
+
+            },
+
+
+            edges: {
+
+                width: 1.5,
+
+                smooth: {
+
+                    enabled: true,
+
+                    type: "dynamic"
+
+                }
+
+            },
+
+
+            // Désactiver l'amélioration automatique qui peut
+            // regrouper les nœuds dans les graphes volumineux.
+            layout: {
+                improvedLayout: false
+            },
+
+
+            physics: {
+
+                enabled: true,
+
+                solver: "forceAtlas2Based",
+
+                forceAtlas2Based: {
+
+                    gravitationalConstant: -80,
+
+                    centralGravity: 0.01,
+
+                    springLength: 130,
+
+                    springConstant: 0.08,
+
+                    damping: 0.4
+
+                },
+
+                stabilization: {
+
+                    enabled: true,
+
+                    iterations: 1000,
+
+                    updateInterval: 100
+
+                }
+
+            },
+
+
+            interaction: {
+
+                hover: true,
+
+                tooltipDelay: 200,
+
+                navigationButtons: true,
+
+                keyboard: true,
+
+                multiselect: true
+
+            }
+
+        };
+
+
+        network = new vis.Network(
+
+            conteneur,
+
+            donnees,
+
+            options
+
+        );
+
+
+        // Cliquer sur un nœud.
+        network.on("selectNode", function(params) {
+
+            if (params.nodes.length > 0) {
+
+                afficherDetailsEntite(params.nodes[0]);
+
+            }
+
+        });
+
+
+        // Cliquer sur une relation.
+        network.on("selectEdge", function(params) {
+
+            if (params.edges.length > 0) {
+
+                afficherDetailsRelation(params.edges[0]);
+
+            }
+
+        });
+
+
+        // Ajuster la représentation après le calcul.
+        network.on("stabilizationIterationsDone", function() {
+
+            network.setOptions({
+                physics: {
+                    enabled: false
+                }
+            });
+
+        });
+
+
+        network.fit({
+
+            animation: {
+                duration: 700,
+                easingFunction: "easeInOutQuad"
+            }
+
+        });
+
+    }
+
+
+    // ------------------------------------------------
+    // 9. CHARGER LES DONNÉES DEPUIS DJANGO
+    // ------------------------------------------------
+
+    async function chargerGraphe() {
+
+        message.textContent = "Chargement du graphe...";
+
+        document.getElementById("an-refresh").disabled = true;
+
+
+        try {
+
+            const reponse = await fetch(API_URL, {
+
+                method: "GET",
+
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+
+            });
+
+
+            const donnees = await reponse.json();
+
+
+            if (!reponse.ok) {
+
+                throw new Error(
+                    donnees.erreur || "Erreur de chargement."
+                );
+
+            }
+
+
+            if (!window.vis) {
+
+                throw new Error(
+                    "Vis Network n'a pas pu être chargé. Vérifie ta connexion Internet."
+                );
+
+            }
+
+
+            tousLesNoeuds = donnees.noeuds;
+
+            toutesLesAretes = donnees.aretes;
+
+
+            // Informations sur la version
+            document.getElementById("an-version").textContent =
+                donnees.version;
+
+            document.getElementById("an-count-nodes").textContent =
+                donnees.nombre_entites;
+
+            document.getElementById("an-count-edges").textContent =
+                donnees.nombre_relations;
+
+            document.getElementById("an-fingerprint").textContent =
+                donnees.empreinte || "Non renseignée";
+
+            document.getElementById("an-status").textContent =
+                donnees.gelee ? "Gelée" : "Modifiable";
+
+
+            // Types uniques
+            const types = new Map();
+
+            tousLesNoeuds.forEach(n => {
+
+                types.set(n.type, {
+
+                    code: n.type,
+
+                    libelle: n.type_libelle
+
+                });
+
+            });
+
+            typesEntites = Array.from(types.values());
+
+
+            // Relations uniques
+            const rels = new Map();
+
+            toutesLesAretes.forEach(a => {
+
+                rels.set(a.relation, {
+
+                    code: a.relation,
+
+                    libelle: a.relation_libelle
+
+                });
+
+            });
+
+            // Inclure aussi les relations présentes uniquement
+            // dans les faits littéraux.
+            tousLesNoeuds.forEach(n => {
+
+                n.faits_litteraux.forEach(f => {
+
+                    rels.set(f.relation, {
+
+                        code: f.relation,
+
+                        libelle: f.relation_libelle
+
+                    });
+
+                });
+
+            });
+
+            relations = Array.from(rels.values());
+
+
+            remplirFiltres();
+
+            construireLegende();
+
+            construireGraphe();
+
+
+            message.textContent =
+                "Graphe chargé : " +
+                donnees.nombre_entites +
+                " entités et " +
+                donnees.nombre_relations +
+                " relations.";
+
+        }
+
+
+        catch (erreur) {
+
+            message.textContent = erreur.message;
+
+            if (network) {
+
+                network.destroy();
+
+                network = null;
+
+            }
+
+        }
+
+
+        finally {
+
+            document.getElementById("an-refresh").disabled = false;
+
+        }
+
+    }
+
+
+    // ------------------------------------------------
+    // 10. ÉVÉNEMENTS DES BOUTONS
+    // ------------------------------------------------
+
+    document.getElementById("an-search-btn")
+        .addEventListener("click", rechercherEntite);
+
+
+    recherche.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+
+            rechercherEntite();
+
+        }
+
+    });
+
+
+    filtreType.addEventListener(
+        "change",
+        appliquerFiltres
+    );
+
+
+    filtreRelation.addEventListener(
+        "change",
+        appliquerFiltres
+    );
+
+
+    afficherLabels.addEventListener("change", function() {
+
+        appliquerFiltres();
+
+    });
+
+
+    document.getElementById("an-fit")
+        .addEventListener("click", function() {
+
+            if (network) {
+
+                network.fit({
+
+                    animation: true
+
+                });
+
+            }
+
+        });
+
+
+    document.getElementById("an-refresh")
+        .addEventListener("click", chargerGraphe);
+
+
+    // Premier chargement de la page.
+    chargerGraphe();
+
+});
+
+</script>
+
+{% endblock %}

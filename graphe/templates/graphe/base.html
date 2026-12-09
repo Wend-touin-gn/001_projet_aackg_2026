@@ -1,0 +1,102 @@
+{% load static %}
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{% block titre %}AACKG{% endblock %}</title>
+
+    <link rel="stylesheet" href="{% static 'graphe/style.css' %}" />
+  </head>
+
+  <body>
+    <header class="entete">
+      <div class="entete-logo">
+        <img src="{% static 'graphe/logo_issea.jpg' %}" alt="Logo ISSEA" />
+      </div>
+
+      <nav class="navigation-principale">
+        <a
+          href="{% url 'graphe:accueil' %}"
+          class="{% if request.resolver_match.url_name == 'accueil' %}active{% endif %}"
+        >
+          Accueil
+        </a>
+
+        <a
+          href="{% url 'graphe:entites' %}"
+          class="{% if request.resolver_match.url_name == 'entites' or request.resolver_match.url_name == 'entite' %}active{% endif %}"
+        >
+          Explorer le graphe
+        </a>
+
+        <a href="{% url 'graphe:visualisation_graphe' %}"
+          class="{% if request.resolver_match.url_name == 'visualisation_graphe' %}active{% endif %}">
+            Visualisation du graphe
+        </a>
+
+        <a
+          href="{% url 'graphe:statistiques' %}"
+          class="{% if request.resolver_match.url_name == 'statistiques' %}active{% endif %}"
+        >
+          Statistiques
+        </a>
+
+        <a
+          href="{% url 'graphe:regles' %}"
+          class="{% if request.resolver_match.url_name == 'regles' or request.resolver_match.url_name == 'regle_creer' or request.resolver_match.url_name == 'regle_supprimer' or request.resolver_match.url_name == 'rapport_validation' %}active{% endif %}"
+        >
+          Règles et contrôle
+        </a>
+
+        <a
+          href="{% url 'experiences:tableau_de_bord' %}"
+          class="{% if request.resolver_match.namespace == 'experiences' %}active{% endif %}"
+        >
+          Expérimentation
+        </a>
+
+
+        {% if user.is_authenticated %}
+
+            <span class="utilisateur-connecte">
+                Connecté : {{ user.username }}
+            </span>
+
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button type="submit" class="bouton">
+                    Déconnexion
+                </button>
+            </form>
+
+        {% else %}
+
+            <a href="{% url 'login' %}">
+                <button type="submit" class="bouton">
+                    Connexion
+                </button>
+            </a>
+
+        {% endif %}
+
+      </nav>
+    </header>
+
+    {% if messages %}
+      <section class="messages" aria-live="polite">
+        {% for message in messages %}
+          <div class="message {{ message.tags }}">
+            {{ message }}
+          </div>
+        {% endfor %}
+      </section>
+    {% endif %}
+
+    <main>{% block contenu %}{% endblock %}</main>
+
+    <footer>ISSEA, ISE L3</footer>
+  </body>
+</html>

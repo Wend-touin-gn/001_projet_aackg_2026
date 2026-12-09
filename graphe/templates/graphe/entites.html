@@ -1,0 +1,137 @@
+{% extends "graphe/base.html" %} {% block titre %}Explorer les entités -
+AACKG{%endblock %} {% block contenu %}
+
+<section class="section-entites">
+  <div class="section-heading">
+    <h1>Explorer les entités</h1>
+
+    <p>Rechercher et consulter les entités du graphe agro-climatique.</p>
+
+    <p><strong>Graphe actif :</strong> {{ version }}</p>
+  </div>
+
+  <!-- FORMULAIRE DE RECHERCHE -->
+  <form method="get" class="recherche">
+    <div class="form-group">
+      <label for="q">Nom de l'entité</label>
+
+      <input
+        type="search"
+        id="q"
+        name="q"
+        value="{{ q }}"
+        placeholder="Rechercher une entité..."
+      />
+    </div>
+
+    <div class="form-group">
+      <label for="type">Type d'entité</label>
+
+      <select id="type" name="type">
+        <option value="">Tous les types</option>
+
+        {% for t in types %}
+        <option
+          value="{{ t.code }}"
+          {% if t.code == type_code %}selected{% endif %}
+        >
+          {{ t.libelle }}
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <button type="submit">Rechercher</button>
+
+    <a href="{% url 'graphe:entites' %}" class="btn-reset"> Réinitialiser </a>
+  </form>
+
+  <!-- RESULTATS -->
+  <div class="table-section">
+    <div class="table-header">
+      <h2>Résultats</h2>
+
+      <p>{{ page.paginator.count }} entité(s) trouvée(s)</p>
+    </div>
+
+    <div class="table-responsive">
+      <table>
+        <thead>
+          <tr>
+            <th>Nom</th>
+            <th>Type</th>
+            <th>URI</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          {% for e in page %}
+
+          <tr>
+            <td>
+              <a href="{% url 'graphe:entite' e.pk %}">
+                  {{ e.nom }}
+              </a>
+            </td>
+
+            <td>{{ e.type.libelle }}</td>
+
+            <td>
+              {% if e.uri %}
+              <a href="{{ e.uri }}" target="_blank" rel="noopener noreferrer">
+                  {{ e.uri }}
+              </a>
+              {% else %} - {% endif %}
+            </td>
+          </tr>
+
+          {% empty %}
+
+          <tr>
+            <td colspan="3">Aucune entité trouvée.</td>
+          </tr>
+
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGINATION -->
+  {% if page.paginator.num_pages > 1 %}
+
+  <div class="pagination">
+    {% if page.has_previous %}
+
+    <a
+      href="?q={{ q|urlencode }}&type={{ type_code|urlencode }}&page={{ page.previous_page_number }}"
+    >
+      Précédente
+    </a>
+
+    {% endif %}
+
+    <span> Page {{ page.number }} sur {{ page.paginator.num_pages }} </span>
+
+    {% if page.has_next %}
+
+    <a
+      href="?q={{ q|urlencode }}&type={{ type_code|urlencode }}&page={{ page.next_page_number }}"
+    >
+      Suivante
+    </a>
+
+    {% endif %}
+  </div>
+
+  {% endif %} {% if page.paginator.count > 0 %}
+
+  <p class="pagination-info">
+    Affichage de {{ page.start_index }} à {{ page.end_index }} sur {{
+    page.paginator.count }} entités.
+  </p>
+
+  {% endif %}
+</section>
+
+{% endblock %}

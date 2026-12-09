@@ -1,0 +1,92 @@
+{% extends "graphe/base.html" %}
+
+{% block titre %}
+Rapport de validation - AACKG
+{% endblock %}
+
+{% block contenu %}
+
+<section class="rapport-page">
+
+    <div class="section-heading">
+
+        <h1>Rapport de validation</h1>
+
+        <p>
+            Version contrôlée :
+            <strong>{{ version.code }}</strong>
+        </p>
+
+    </div>
+
+    <div class="rapport-resume">
+
+        <h2>
+            {{ nb_violations }} violation(s) détectée(s)
+        </h2>
+
+        {% if nb_violations == 0 %}
+
+            <p class="validation-reussie">
+                Toutes les règles actives sont respectées
+                pour cette version.
+            </p>
+
+        {% else %}
+
+            <p class="validation-echec">
+                Certaines contraintes de cohérence
+                ne sont pas respectées.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    <div class="liste-violations">
+
+        {% for element, message in violations %}
+
+            <article class="violation-card">
+
+                <h3>
+                    {% if element.sujet %}
+                        {{ element.sujet.nom }}
+                        - {{ element.relation.libelle }}
+                        -
+                        {% if element.objet %}
+                            {{ element.objet.nom }}
+                        {% else %}
+                            {{ element.valeur }}
+                        {% endif %}
+                    {% else %}
+                        {{ element.nom }}
+                    {% endif %}
+                </h3>
+
+                <p>{{ message }}</p>
+
+            </article>
+
+        {% empty %}
+
+            <div class="aucune-violation">
+                <h3>Aucune violation détectée</h3>
+
+                <p>
+                    La version respecte toutes les règles
+                    de contrôle actuellement activées.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="{% url 'graphe:regles' %}" class="btn-retour">
+        Retour aux règles
+    </a>
+
+</section>
+
+{% endblock %}

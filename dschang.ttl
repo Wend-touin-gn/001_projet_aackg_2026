@@ -1,0 +1,25 @@
+@prefix aackg: <https://aackg.issea.cm/ressource/> .
+@prefix voc:   <https://aackg.issea.cm/vocabulaire/> .
+@prefix rdfs:  <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:   <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:   <http://www.w3.org/2001/XMLSchema#> .
+
+aackg:site-mais-dschang a voc:site ; rdfs:label "Site maïs Dschang"@fr .
+aackg:site-mais-dschang voc:situe_dans aackg:ouest .
+aackg:site-mais-dschang voc:culture_suivie aackg:mais .
+
+aackg:ouest a voc:region ; rdfs:label "Ouest"@fr .
+aackg:ouest voc:situee_dans_zone aackg:zone_des_hauts_plateaux_de_louest .
+
+aackg:zone_des_hauts_plateaux_de_louest a voc:zone ;
+    rdfs:label "Zone des hauts plateaux de l'Ouest"@fr .
+
+aackg:mais a voc:culture ; rdfs:label "Maïs"@fr .
+aackg:mais owl:sameAs <http://aims.fao.org/aos/agrovoc/c_12332> .
+aackg:mais voc:a_pour_stade aackg:stade_de_mi-saison_floraison .
+
+aackg:stade_de_mi-saison_floraison a voc:stade ;
+    rdfs:label "Stade de mi-saison (floraison)"@fr ;
+    voc:ordre                       "3"^^xsd:integer ;
+    voc:coefficient_cultural        "1.2"^^xsd:decimal ;
+    voc:seuil_satisfaction_hydrique "0.8"^^xsd:decimal .

@@ -1,0 +1,450 @@
+{% extends "graphe/base.html" %} {% load relation_labels %} {% block titre %}
+Statistiques - AACKG{%endblock%} {% block contenu %}
+
+<div class="dashboard-statistiques">
+  <!-- EN-TETE -->
+  <section class="statistiques-entete">
+    <div>
+      <h1>Tableau de bord statistique</h1>
+      <p>
+        Vue synthétique de la structure et de la composition du graphe de
+        connaissances.
+      </p>
+    </div>
+
+    <div class="version-active">
+      <span>Version active</span>
+      <strong>{{ version }}</strong>
+    </div>
+  </section>
+
+  <!-- INDICATEURS -->
+  <section class="stats-kpi">
+    <div class="kpi">
+      <div class="kpi-label">Entités</div>
+      <div class="kpi-valeur">{{ nb_entites }}</div>
+      <div class="kpi-description">Nœuds du graphe</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-label">Faits</div>
+      <div class="kpi-valeur">{{ nb_faits }}</div>
+      <div class="kpi-description">Informations enregistrées</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-label">Relations</div>
+      <div class="kpi-valeur">{{ nb_relations }}</div>
+      <div class="kpi-description">Types de relations utilisés</div>
+    </div>
+
+    <div class="kpi">
+      <div class="kpi-label">Sources</div>
+      <div class="kpi-valeur">{{ nb_sources }}</div>
+      <div class="kpi-description">Sources documentaires</div>
+    </div>
+  </section>
+
+  <!-- GRAPHIQUES PRINCIPAUX -->
+  <section class="statistiques-section">
+    <h2>Structure du graphe</h2>
+
+    <div class="statistiques-grille">
+      <article class="statistiques-graphique">
+        <h3>Répartition des entités par type</h3>
+        <div class="graphique-zone">
+          <canvas id="chartEntites"></canvas>
+        </div>
+        <p class="chart-message" id="messageEntites"></p>
+      </article>
+
+      <article class="statistiques-graphique">
+        <h3>Répartition des faits par relation</h3>
+        <div class="graphique-zone graphique-horizontal">
+          <canvas id="chartRelations"></canvas>
+        </div>
+        <p class="chart-message" id="messageRelations"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPOSITION -->
+  <section class="statistiques-section">
+    <h2>Composition des données</h2>
+
+    <div class="statistiques-grille">
+      <article class="statistiques-graphique">
+        <h3>Faits fictifs et non fictifs</h3>
+
+        <div class="graphique-zone graphique-donut">
+          <canvas id="chartFictifs"></canvas>
+        </div>
+
+        <p class="chart-message" id="messageFictifs"></p>
+      </article>
+
+      <article class="statistiques-graphique">
+        <h3>Répartition des faits par source</h3>
+
+        <div class="graphique-zone graphique-horizontal">
+          <canvas id="chartSources"></canvas>
+        </div>
+
+        <p class="chart-message" id="messageSources"></p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONNECTIVITE -->
+  <section class="statistiques-section">
+    <h2>Connectivité des entités</h2>
+
+    <article class="statistiques-graphique">
+      <h3>Top 10 des entités les plus connectées</h3>
+
+      <div class="graphique-zone graphique-connectivite">
+        <canvas id="chartConnectivite"></canvas>
+      </div>
+
+      <p class="chart-message" id="messageConnectivite"></p>
+    </article>
+  </section>
+
+  <!-- TABLEAU TOP 20 -->
+  <section class="statistiques-section">
+    <article class="statistiques-table-card">
+      <h2>Top 20 des entités les plus connectées</h2>
+
+      <div class="table-responsive">
+        <table class="table-statistiques">
+          <thead>
+            <tr>
+              <th>Rang</th>
+              <th>Entité</th>
+              <th>Type</th>
+              <th>Relations sortantes</th>
+              <th>Relations entrantes</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in entites_connectees %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+
+              <td>
+                <a href="{% url 'graphe:entite' item.entite.pk %}">
+                  {{ item.entite.nom }}
+                </a>
+              </td>
+
+              <td>{{ item.entite.type.libelle }}</td>
+
+              <td>{{ item.sortants }}</td>
+
+              <td>{{ item.entrants }}</td>
+
+              <td><strong>{{ item.total }}</strong></td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="6">Aucune entité disponible.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+
+  <!-- TABLEAU DES RELATIONS -->
+  <section class="statistiques-section">
+    <article class="statistiques-table-card">
+      <h2>Distribution détaillée des relations</h2>
+
+      <div class="table-responsive">
+        <table class="table-statistiques">
+          <thead>
+            <tr>
+              <th>Relation</th>
+              <th>Nombre de faits</th>
+              <th>Part relative</th>
+              <th>Distribution</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for item in faits_par_relation %}
+            <tr>
+              <td>{{ item.relation_name|relation_label }}</td>
+
+              <td>{{ item.nombre }}</td>
+
+              <td>
+                {% if nb_faits > 0 %} {% widthratio item.nombre nb_faits 100 %}
+                % {% else %} 0 % {% endif %}
+              </td>
+
+              <td>
+                <div class="barre-distribution">
+                  <div
+                    class="barre-distribution-remplissage"
+                    style="width:{% widthratio item.nombre nb_faits 100 %}%"
+                  ></div>
+                </div>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4">Aucune relation disponible.</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </article>
+  </section>
+</div>
+
+<!-- DONNEES POUR LES GRAPHIQUES -->
+
+{{ entites_par_type|json_script:"donnees-entites" }}
+{{ faits_par_relation|json_script:"donnees-relations" }}
+{{ faits_par_source|json_script:"donnees-sources" }}
+{{ graphique_connectivite|json_script:"donnees-connectivite" }}
+{{ nb_faits_fictifs|json_script:"donnees-fictifs" }}
+{{ nb_faits_non_fictifs|json_script:"donnees-non-fictifs" }}
+
+<!-- CHART.JS -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+  // =========================================
+  // 1. REPARTITION DES ENTITES
+  // =========================================
+
+  const donneesEntites = JSON.parse(
+    document.getElementById("donnees-entites").textContent,
+  );
+
+  const labelsEntites = donneesEntites.map((element) => element.type_name);
+
+  const valeursEntites = donneesEntites.map((element) => element.nombre);
+
+  new Chart(document.getElementById("chartEntites"), {
+    type: "bar",
+
+    data: {
+      labels: labelsEntites,
+
+      datasets: [
+        {
+          label: "Nombre d'entités",
+          data: valeursEntites,
+          borderWidth: 1,
+        },
+      ],
+    },
+
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          display: false,
+        },
+      },
+
+      scales: {
+        y: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+
+  // =========================================
+  // 2. REPARTITION DES RELATIONS
+  // =========================================
+
+  const donneesRelations = JSON.parse(
+    document.getElementById("donnees-relations").textContent,
+  );
+
+  const labelsRelations = donneesRelations.map(
+    (element) => element.relation_name,
+  );
+
+  const valeursRelations = donneesRelations.map((element) => element.nombre);
+
+  new Chart(document.getElementById("chartRelations"), {
+    type: "bar",
+
+    data: {
+      labels: labelsRelations,
+
+      datasets: [
+        {
+          label: "Nombre de faits",
+          data: valeursRelations,
+          borderWidth: 1,
+        },
+      ],
+    },
+
+    options: {
+      indexAxis: "y",
+
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          display: false,
+        },
+      },
+
+      scales: {
+        x: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+
+  // =========================================
+  // 3. FAITS FICTIFS ET NON FICTIFS
+  // =========================================
+
+  const nbFictifs = JSON.parse(
+    document.getElementById("donnees-fictifs").textContent,
+  );
+
+  const nbNonFictifs = JSON.parse(
+    document.getElementById("donnees-non-fictifs").textContent,
+  );
+
+  new Chart(document.getElementById("chartFictifs"), {
+    type: "doughnut",
+
+    data: {
+      labels: ["Faits fictifs", "Faits non fictifs"],
+
+      datasets: [
+        {
+          data: [nbFictifs, nbNonFictifs],
+
+          borderWidth: 2,
+        },
+      ],
+    },
+
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          position: "bottom",
+        },
+      },
+    },
+  });
+
+  // =========================================
+  // 4. REPARTITION DES SOURCES
+  // =========================================
+
+  const donneesSources = JSON.parse(
+    document.getElementById("donnees-sources").textContent,
+  );
+
+  const labelsSources = donneesSources.map((element) => element.source_name);
+
+  const valeursSources = donneesSources.map((element) => element.nombre);
+
+  new Chart(document.getElementById("chartSources"), {
+    type: "bar",
+
+    data: {
+      labels: labelsSources,
+
+      datasets: [
+        {
+          label: "Nombre de faits",
+          data: valeursSources,
+          borderWidth: 1,
+        },
+      ],
+    },
+
+    options: {
+      indexAxis: "y",
+
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          display: false,
+        },
+      },
+
+      scales: {
+        x: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+
+  // =========================================
+  // 5. CONNECTIVITE DES ENTITES
+  // =========================================
+
+  const donneesConnectivite = JSON.parse(
+    document.getElementById("donnees-connectivite").textContent,
+  );
+
+  const labelsConnectivite = donneesConnectivite.labels;
+  const valeursConnectivite = donneesConnectivite.data;
+
+  new Chart(document.getElementById("chartConnectivite"), {
+    type: "bar",
+
+    data: {
+      labels: labelsConnectivite,
+
+      datasets: [
+        {
+          label: "Nombre de connexions",
+          data: valeursConnectivite,
+          borderWidth: 1,
+        },
+      ],
+    },
+
+    options: {
+      indexAxis: "y",
+
+      responsive: true,
+      maintainAspectRatio: false,
+
+      plugins: {
+        legend: {
+          display: false,
+        },
+      },
+
+      scales: {
+        x: {
+          beginAtZero: true,
+        },
+      },
+    },
+  });
+</script>
+
+{% endblock %}

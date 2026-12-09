@@ -1,0 +1,449 @@
+{% extends "graphe/base.html" %}
+
+{% block contenu %}
+
+<div class="page-container">
+
+   <div class="page-header">
+
+    <div style="
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+">
+
+    <a href="{% url 'experiences:tableau_de_bord' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           {% if request.resolver_match.url_name == 'tableau_de_bord' %}
+               background: #0f766e;
+               color: white;
+               border: 1px solid #0f766e;
+           {% else %}
+               background: white;
+               color: #334155;
+               border: 1px solid #cbd5e1;
+           {% endif %}
+       ">
+        Tableau de bord
+    </a>
+
+
+    <a href="{% url 'experiences:conclusions' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           {% if request.resolver_match.url_name == 'conclusions' %}
+               background: #0f766e;
+               color: white;
+               border: 1px solid #0f766e;
+           {% else %}
+               background: white;
+               color: #334155;
+               border: 1px solid #cbd5e1;
+           {% endif %}
+       ">
+        Conclusions statistiques
+    </a>
+
+    {% if perms.experiences.exporter_resultats %}
+        <a href="{% url 'experiences:export_csv' %}"
+        style="
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            background: white;
+            color: #334155;
+            border: 1px solid #cbd5e1;
+        ">
+            Exporter CSV
+        </a>
+    {% endif %}
+    
+    <a href="{% url 'experiences:api_resume' %}"
+       style="
+           display: inline-flex;
+           align-items: center;
+           padding: 10px 16px;
+           border-radius: 8px;
+           text-decoration: none;
+           font-weight: 600;
+           font-size: 14px;
+           background: white;
+           color: #334155;
+           border: 1px solid #cbd5e1;
+       ">
+        API JSON
+    </a>
+
+</div>
+
+</div>
+
+    {% if version_active %}
+    <div class="card">
+        <h3>Graphe actuellement analysé</h3>
+        <p>
+            <strong>{{ version_active.code }}</strong>
+        </p>
+    </div>
+    {% endif %}
+
+
+    <!-- GRAPHIQUE -->
+
+    <div class="card">
+
+        <h2>Hits@10 par stratégie et taux de rareté</h2>
+
+        <p class="small">
+            Moyenne des exécutions terminées.
+        </p>
+
+        <svg
+            viewBox="0 0 520 270"
+            role="img"
+            aria-label="Hits@10 par stratégie"
+        >
+
+            <line
+                x1="50"
+                y1="230"
+                x2="510"
+                y2="230"
+                stroke="#999"
+            />
+
+            <line
+                x1="50"
+                y1="30"
+                x2="50"
+                y2="230"
+                stroke="#999"
+            />
+
+            <line
+                x1="50"
+                y1="30"
+                x2="510"
+                y2="30"
+                stroke="#ddd"
+            />
+
+            <line
+                x1="50"
+                y1="80"
+                x2="510"
+                y2="80"
+                stroke="#ddd"
+            />
+
+            <line
+                x1="50"
+                y1="130"
+                x2="510"
+                y2="130"
+                stroke="#ddd"
+            />
+
+            <line
+                x1="50"
+                y1="180"
+                x2="510"
+                y2="180"
+                stroke="#ddd"
+            />
+
+            <text x="20" y="35">1</text>
+            <text x="20" y="85">0,75</text>
+            <text x="20" y="135">0,50</text>
+            <text x="20" y="185">0,25</text>
+            <text x="20" y="235">0</text>
+
+            {% for b in barres %}
+
+                <rect
+                    x="{{ b.x }}"
+                    y="{{ b.y }}"
+                    width="{{ b.w }}"
+                    height="{{ b.h }}"
+                    fill="{{ b.couleur }}"
+                >
+                    <title>{{ b.titre }}</title>
+                </rect>
+
+                <text
+                    x="{{ b.x|add:13 }}"
+                    y="248"
+                    text-anchor="middle"
+                    font-size="10"
+                >
+                    {{ b.strategie|slice:":3" }}
+                </text>
+
+            {% endfor %}
+
+        </svg>
+
+
+        <div class="legend">
+
+            <div class="legend-item">
+                <div
+                    class="legend-color"
+                    style="background:#7f8c8d"
+                ></div>
+                Aucune
+            </div>
+
+            <div class="legend-item">
+                <div
+                    class="legend-color"
+                    style="background:#4a7fb5"
+                ></div>
+                Annotation
+            </div>
+
+            <div class="legend-item">
+                <div
+                    class="legend-color"
+                    style="background:#3e8e41"
+                ></div>
+                Filtrage
+            </div>
+
+            <div class="legend-item">
+                <div
+                    class="legend-color"
+                    style="background:#e0a526"
+                ></div>
+                Placebo
+            </div>
+
+        </div>
+
+        <p class="small">
+            Survoler une barre pour afficher sa valeur.
+        </p>
+
+    </div>
+
+
+    <!-- MOYENNES -->
+
+    <div class="card">
+
+        <h2>Résultats moyens</h2>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rareté</th>
+                        <th>Stratégie</th>
+                        <th>N</th>
+                        <th>Hits@1</th>
+                        <th>Hits@10</th>
+                        <th>MRR</th>
+                        <th>Faux rejets</th>
+                        <th>Durée</th>
+                        <th>Mémoire (Ko)</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for l in lignes %}
+
+                    <tr>
+
+                        <td>
+                            {{ l.experience__taux_rarete }} %
+                        </td>
+
+                        <td>
+                            {{ l.experience__strategie }}
+                        </td>
+
+                        <td>
+                            {{ l.n }}
+                        </td>
+
+                        <td>
+                            {{ l.h1|floatformat:3 }}
+                        </td>
+
+                        <td>
+                            {{ l.h10|floatformat:3 }}
+                        </td>
+
+                        <td>
+                            {{ l.mrr|floatformat:3 }}
+                        </td>
+
+                        <td>
+                            {{ l.faux|floatformat:3 }}
+                        </td>
+
+                        <td>
+                            {{ l.duree|floatformat:3 }}
+                        </td>
+
+                        <td>
+                            {{ l.memoire|floatformat:2 }}
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="9">
+                            Aucun résultat disponible pour
+                            le graphe actif.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- TESTS STATISTIQUES -->
+
+    <div class="card">
+
+        <h2>Comparaisons statistiques</h2>
+
+        <p>
+            Comparaison de chaque stratégie avec AUCUNE
+            sur Hits@10.
+        </p>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Rareté</th>
+                        <th>Stratégie</th>
+                        <th>N paires</th>
+                        <th>Écart moyen</th>
+                        <th>IC 95 %</th>
+                        <th>p</th>
+                        <th>p Holm</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for t in tests %}
+
+                    <tr>
+
+                        <td>
+                            {{ t.taux }} %
+                        </td>
+
+                        <td>
+                            {{ t.strategie }}
+                        </td>
+
+                        <td>
+                            {{ t.n }}
+                        </td>
+
+                        <td>
+
+                            {% if t.ecart != None %}
+                                {{ t.ecart|floatformat:3 }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if t.ic_inf != None %}
+
+                                [
+                                {{ t.ic_inf|floatformat:3 }}
+                                ;
+                                {{ t.ic_sup|floatformat:3 }}
+                                ]
+
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if t.p != None %}
+                                {{ t.p|floatformat:4 }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if t.p_holm != None %}
+                                {{ t.p_holm|floatformat:4 }}
+                            {% else %}
+                                -
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="7">
+                            Aucune comparaison disponible.
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

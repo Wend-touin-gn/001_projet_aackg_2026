@@ -1,0 +1,1637 @@
+/* =========================================
+   AACKG - STYLE GENERAL
+========================================= */
+
+:root {
+  --bleu: #003366;
+  --vert: #3e8e41;
+  --white: #ffffff;
+
+  --texte: #1f2937;
+  --texte-secondaire: #6b7280;
+  --bordure: #e5e7eb;
+  --fond: #f8fafc;
+  --fond-carte: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+}
+
+/* =========================================
+   STRUCTURE GENERALE
+========================================= */
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+  padding: 30px;
+}
+
+.app-footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 30px;
+  font-size: 13px;
+  color: var(--texte-secondaire);
+  border-top: 1px solid var(--bordure);
+  background: var(--white);
+}
+
+/* =========================================
+   EN-TETE AACKG : LOGO ET NAVIGATION
+========================================= */
+
+.entete {
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 25px;
+  min-height: 100px;
+  background: var(--bleu);
+}
+
+/* Logo */
+
+.entete-logo {
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.entete-logo img {
+  width: 75px;
+  height: auto;
+  max-height: 85px;
+  object-fit: contain;
+}
+
+/* Navigation dans le bandeau bleu */
+
+.navigation-principale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  background: transparent;
+  border: none;
+  padding: 10px 0;
+}
+
+.navigation-principale a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 16px;
+  border-radius: 7px;
+  transition: all 0.2s ease;
+}
+
+/* Survol */
+
+.navigation-principale a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+}
+
+/* Page actuellement ouverte */
+
+.navigation-principale a.active {
+  background: white;
+  color: var(--bleu);
+  font-weight: 700;
+}
+
+/* Contenu principal */
+
+body > main {
+  padding: 25px;
+  min-height: calc(100vh - 150px);
+}
+
+/* Pied de page */
+
+body > footer {
+  padding: 14px 25px;
+  background: white;
+  color: var(--texte-secondaire);
+  border-top: 1px solid var(--bordure);
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .entete {
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 10px 15px;
+  }
+
+  .entete-logo {
+    justify-content: center;
+  }
+
+  .navigation-principale {
+    justify-content: center;
+    width: 100%;
+  }
+
+  .navigation-principale a {
+    text-align: center;
+  }
+
+  body > main {
+    padding: 15px;
+  }
+}
+
+/* =========================================
+   TITRE DU DASHBOARD
+========================================= */
+
+.dashboard-header {
+  margin-bottom: 25px;
+}
+
+.dashboard-header h1 {
+  font-size: 26px;
+  color: var(--texte);
+  margin-bottom: 8px;
+}
+
+.dashboard-header p {
+  color: var(--texte-secondaire);
+  font-size: 14px;
+}
+
+/* =========================================
+   CARTES STATISTIQUES
+========================================= */
+
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin: 25px 0;
+}
+
+.stat-card {
+  background: var(--fond-carte);
+  padding: 22px;
+  border-radius: 12px;
+  border: 1px solid var(--bordure);
+  transition: box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.stat-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--texte-secondaire);
+}
+
+.stat-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--texte);
+  margin: 15px 0;
+}
+
+.stat-description {
+  font-size: 13px;
+  color: #9ca3af;
+}
+
+/* =========================================
+   GRAPHIQUES
+========================================= */
+
+.dashboard-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 25px;
+}
+
+.chart-card {
+  background: var(--fond-carte);
+  padding: 24px;
+  border-radius: 12px;
+  border: 1px solid var(--bordure);
+}
+
+.chart-header {
+  margin-bottom: 18px;
+}
+
+.chart-header h2,
+.chart-card h2 {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--texte);
+  margin-bottom: 8px;
+}
+
+.chart-header p {
+  font-size: 13px;
+  color: var(--texte-secondaire);
+}
+
+.chart-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  height: 320px;
+  margin: 0 auto;
+}
+
+.chart-container-bar {
+  max-width: 100%;
+  height: 400px;
+}
+
+.chart-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  pointer-events: none;
+}
+
+.chart-center-label {
+  font-size: 13px;
+  color: var(--texte-secondaire);
+}
+
+.chart-center-value {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--texte);
+}
+
+/* =========================================
+   SECTION TABLEAU
+========================================= */
+
+.table-section {
+  background: var(--fond-carte);
+  padding: 24px;
+  margin-top: 25px;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+}
+
+.table-header {
+  margin-bottom: 20px;
+}
+
+.table-header h2 {
+  font-size: 18px;
+  color: var(--texte);
+  margin-bottom: 8px;
+}
+
+.table-header p {
+  color: var(--texte-secondaire);
+  font-size: 13px;
+}
+
+/* =========================================
+   COMMANDES DU TABLEAU
+========================================= */
+
+.table-controls {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.table-controls input,
+.table-controls select {
+  padding: 10px 12px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--white);
+  outline: none;
+}
+
+.table-controls input {
+  flex: 1;
+  min-width: 220px;
+}
+
+.table-controls input:focus,
+.table-controls select:focus {
+  border-color: var(--bleu);
+}
+
+/* =========================================
+   TABLEAU DES ENTITES
+========================================= */
+
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+#tableEntites {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+#tableEntites th,
+#tableEntites td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--bordure);
+  font-size: 14px;
+}
+
+#tableEntites th {
+  background: #f8fafc;
+  color: #374151;
+  font-weight: 600;
+}
+
+#tableEntites td {
+  color: #4b5563;
+}
+
+#tableEntites tbody tr:hover {
+  background: #f9fafb;
+}
+
+/* =========================================
+   PAGINATION
+========================================= */
+
+.table-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.pagination-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.pagination-buttons button {
+  border: 1px solid var(--bordure);
+  background: var(--white);
+  padding: 9px 13px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--texte);
+}
+
+.pagination-buttons button:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.pagination-buttons button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   BOUTONS GENERAUX
+========================================= */
+
+.bouton {
+  background: var(--vert);
+  color: var(--white);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* =========================================
+   LISTE
+========================================= */
+
+#liste {
+  margin-top: 1rem;
+}
+
+/* =========================================
+   CARTES GENERIQUES
+========================================= */
+
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.cartes article {
+  padding: 1rem;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  background: #f3f6fa;
+  margin: 0;
+}
+
+/* =========================================
+   RESPONSIVITE
+========================================= */
+
+@media (max-width: 1000px) {
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-charts {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-main {
+    padding: 18px;
+  }
+
+  .app-header,
+  .entete {
+    padding: 12px 18px;
+  }
+
+  .app-footer {
+    padding: 15px 18px;
+  }
+
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card,
+  .table-section {
+    padding: 18px;
+  }
+
+  .chart-container {
+    height: 280px;
+  }
+
+  .chart-container-bar {
+    height: 350px;
+  }
+
+  .entete nav {
+    flex-direction: column;
+  }
+}
+
+/* ==============================
+   EXPLORATEUR DES ENTITES
+============================== */
+
+.section-entites {
+  padding: 20px;
+}
+
+.section-heading {
+  margin-bottom: 25px;
+}
+
+.section-heading h1 {
+  color: var(--bleu);
+}
+
+.recherche {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-group label {
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+  min-width: 220px;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.btn-reset {
+  padding: 10px 14px;
+  text-decoration: none;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  color: inherit;
+}
+
+.pagination-info {
+  text-align: center;
+  margin-top: 15px;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .section-entites {
+    padding: 10px;
+  }
+
+  .recherche {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+}
+
+/* ==============================
+   FICHE D'ENTITE
+============================== */
+
+.fiche-entite {
+  padding: 20px;
+}
+
+.fiche-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.fiche-header h1 {
+  color: var(--bleu);
+  margin-bottom: 8px;
+}
+
+.entite-type {
+  color: #666;
+}
+
+.fiche-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.fiche-card h2 {
+  color: var(--bleu);
+  margin-bottom: 15px;
+}
+
+.section-description {
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.fiche-informations th {
+  text-align: left;
+  width: 180px;
+}
+
+.fiche-informations td,
+.fiche-informations th {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.btn-retour {
+  text-decoration: none;
+  padding: 10px 15px;
+  border: 1px solid var(--bleu);
+  border-radius: 6px;
+  color: var(--bleu);
+}
+
+.btn-retour:hover {
+  background: var(--bleu);
+  color: white;
+}
+
+.badge-fictive {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 5px;
+  background: #fff3cd;
+  color: #856404;
+  font-size: 0.85em;
+}
+
+.fiche-card table {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .fiche-entite {
+    padding: 10px;
+  }
+
+  .fiche-card {
+    padding: 12px;
+  }
+
+  .fiche-header {
+    align-items: flex-start;
+  }
+
+  .fiche-informations th {
+    width: auto;
+  }
+}
+/* =========================================
+   NAVIGATION AACKG
+========================================= */
+
+.entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--bleu);
+  padding: 15px 30px;
+  min-height: 110px;
+}
+
+/* Zone de navigation */
+
+.navigation-principale {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+}
+
+/* Liens */
+
+.navigation-principale a {
+  display: inline-block;
+
+  color: white !important;
+  background: transparent !important;
+
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+
+  padding: 12px 18px;
+  border-radius: 8px;
+
+  transition: 0.2s ease;
+}
+
+/* Survol */
+
+.navigation-principale a:hover {
+  background: rgba(255, 255, 255, 0.15) !important;
+  color: white !important;
+}
+
+/* Page active */
+
+.navigation-principale a.active {
+  background: white !important;
+  color: var(--bleu) !important;
+  font-weight: 700;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .entete {
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .navigation-principale {
+    justify-content: center;
+  }
+
+  .navigation-principale a {
+    padding: 10px 12px;
+  }
+}
+
+/* ==============================
+   PAGE 404
+============================== */
+
+.page-404 {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 60vh;
+  padding: 20px;
+}
+
+.page-404-content {
+  text-align: center;
+  max-width: 600px;
+}
+
+.page-404-content h1 {
+  font-size: 5rem;
+  color: var(--bleu);
+  margin: 0;
+}
+
+.page-404-content h2 {
+  color: var(--bleu);
+}
+
+.actions-404 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.actions-404 a {
+  text-decoration: none;
+  padding: 12px 16px;
+  border: 1px solid var(--bleu);
+  border-radius: 6px;
+  color: var(--bleu);
+}
+
+.actions-404 a:hover {
+  background: var(--bleu);
+  color: white;
+}
+
+/* ==============================
+   PAGE STATISTIQUES
+============================== */
+
+.page-statistiques {
+  padding: 20px;
+}
+
+.statistiques-card {
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 20px;
+  margin-top: 25px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+}
+
+.statistiques-card h2 {
+  color: var(--bleu);
+  margin-bottom: 20px;
+}
+
+.statistiques-card table {
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .page-statistiques {
+    padding: 10px;
+  }
+
+  .statistiques-card {
+    padding: 12px;
+  }
+}
+
+/* =========================================
+   CORRECTION STRUCTURE ACTUELLE AACKG
+========================================= */
+
+body {
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+/* En-tête */
+
+.entete {
+  display: flex;
+  align-items: center;
+  padding: 12px 25px;
+  background: var(--bleu);
+  min-height: 75px;
+}
+
+.entete img {
+  width: 65px;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Navigation */
+
+.navigation-principale {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 25px;
+  background: white;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.navigation-principale a {
+  display: inline-block;
+  color: var(--bleu);
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 6px;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.navigation-principale a:hover {
+  background: #eaf0f6;
+  color: var(--bleu);
+}
+
+/* Contenu principal */
+
+body > main {
+  padding: 25px;
+  min-height: calc(100vh - 150px);
+}
+
+/* Titres */
+
+main h1 {
+  font-size: 24px;
+  margin-top: 0;
+  margin-bottom: 15px;
+}
+
+main h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+main h3 {
+  font-size: 16px;
+}
+
+/* Formulaires */
+
+main input,
+main select,
+main textarea {
+  font-size: 14px;
+}
+
+/* Pied de page */
+
+body > footer {
+  padding: 14px 25px;
+  background: white;
+  color: var(--texte-secondaire);
+  border-top: 1px solid var(--bordure);
+  font-size: 12px;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .entete {
+    padding: 10px 15px;
+  }
+
+  .navigation-principale {
+    padding: 8px 15px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .navigation-principale a {
+    width: 100%;
+  }
+
+  body > main {
+    padding: 15px;
+  }
+
+  body > footer {
+    padding: 12px 15px;
+  }
+}
+
+/* =========================================
+   TABLEAUX AACKG : STYLE UNIFORME
+========================================= */
+
+main table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  background: white;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+/* En-têtes */
+
+main table thead th,
+main table th {
+  background: var(--bleu);
+  color: white;
+  font-weight: 600;
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--bleu);
+}
+
+/* Cellules */
+
+main table td {
+  padding: 11px 14px;
+  text-align: left;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--bordure);
+  color: var(--texte);
+}
+
+/* Lignes alternées */
+
+main table tbody tr:nth-child(even) {
+  background: #f4f7fb;
+}
+
+main table tbody tr:nth-child(odd) {
+  background: white;
+}
+
+/* Survol */
+
+main table tbody tr:hover {
+  background: #eaf1f8;
+}
+
+/* Tables dans les fiches */
+
+.fiche-card table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Tables statistiques */
+
+.statistiques-card table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Tables dans les sections */
+
+.table-section table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+/* Protection contre les débordements */
+
+.table-wrapper,
+.fiche-card,
+.statistiques-card,
+.table-section {
+  overflow-x: auto;
+}
+
+/* Cellules trop longues */
+
+main table td,
+main table th {
+  overflow-wrap: anywhere;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  main table {
+    font-size: 12px;
+    min-width: 600px;
+  }
+
+  main table td,
+  main table th {
+    padding: 9px 10px;
+  }
+}
+
+/* =========================================
+   DASHBOARD STATISTIQUES AACKG
+========================================= */
+
+.dashboard-statistiques {
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+/* =========================================
+   EN-TETE
+========================================= */
+
+.statistiques-entete {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.statistiques-entete h1 {
+  font-size: 26px;
+  color: var(--bleu);
+  margin: 0 0 8px;
+}
+
+.statistiques-entete p {
+  color: var(--texte-secondaire);
+  margin: 0;
+}
+
+.version-active {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.version-active span {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+}
+
+.version-active strong {
+  color: var(--bleu);
+}
+
+/* =========================================
+   INDICATEURS KPI
+========================================= */
+
+.stats-kpi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.kpi {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 20px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.kpi:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.kpi-label {
+  color: var(--texte-secondaire);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kpi-value {
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--bleu);
+  margin: 12px 0;
+}
+
+.kpi-description {
+  font-size: 12px;
+  color: var(--texte-secondaire);
+}
+
+/* =========================================
+   SECTIONS
+========================================= */
+
+.statistiques-section {
+  margin-bottom: 35px;
+}
+
+.statistiques-section-header {
+  margin-bottom: 20px;
+}
+
+.statistiques-section-header h2 {
+  font-size: 20px;
+  color: var(--bleu);
+  margin: 0 0 6px;
+}
+
+.statistiques-section-header p {
+  color: var(--texte-secondaire);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* =========================================
+   GRILLE DES GRAPHIQUES
+========================================= */
+
+.statistiques-grille {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.statistiques-graphique {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 22px;
+  min-width: 0;
+}
+
+.statistiques-graphique h3 {
+  font-size: 16px;
+  color: var(--texte);
+  margin: 0 0 20px;
+}
+
+.graphique-zone {
+  position: relative;
+  height: 320px;
+  width: 100%;
+}
+
+.graphique-horizontal {
+  height: 380px;
+}
+
+.graphique-donut {
+  max-width: 400px;
+  height: 320px;
+  margin: 0 auto;
+}
+
+.graphique-connectivite {
+  margin-bottom: 20px;
+}
+
+/* =========================================
+   LEGENDE FICTIFS
+========================================= */
+
+.legende-composition {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-top: 15px;
+  font-size: 13px;
+  color: var(--texte-secondaire);
+}
+
+.legende-composition strong {
+  color: var(--texte);
+}
+
+/* =========================================
+   TABLEAUX STATISTIQUES
+========================================= */
+
+.statistiques-table-card {
+  background: white;
+  border: 1px solid var(--bordure);
+  border-radius: 12px;
+  padding: 22px;
+  margin-top: 20px;
+}
+
+.tableau-titre {
+  margin-bottom: 20px;
+}
+
+.tableau-titre h3 {
+  font-size: 16px;
+  color: var(--texte);
+  margin: 0;
+}
+
+.table-statistiques {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.table-statistiques thead th {
+  background: var(--bleu);
+  color: white;
+  text-align: left;
+  padding: 12px 14px;
+  white-space: nowrap;
+}
+
+.table-statistiques tbody td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--bordure);
+  vertical-align: middle;
+}
+
+.table-statistiques tbody tr:nth-child(even) {
+  background: #f4f7fb;
+}
+
+.table-statistiques tbody tr:hover {
+  background: #eaf1f8;
+}
+
+.table-statistiques a {
+  color: var(--bleu);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.table-statistiques a:hover {
+  text-decoration: underline;
+}
+
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+/* =========================================
+   RESPONSIVITE
+========================================= */
+
+@media (max-width: 1100px) {
+  .stats-kpi {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .statistiques-grille {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .dashboard-statistiques {
+    padding: 5px;
+  }
+
+  .statistiques-entete {
+    align-items: flex-start;
+  }
+
+  .stats-kpi {
+    grid-template-columns: 1fr;
+  }
+
+  .statistiques-graphique,
+  .statistiques-table-card {
+    padding: 15px;
+  }
+
+  .graphique-zone {
+    height: 280px;
+  }
+
+  .graphique-horizontal {
+    height: 380px;
+  }
+
+  .graphique-donut {
+    height: 280px;
+  }
+}
+
+.chart-message {
+  color: #b42318;
+  font-size: 0.9rem;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.graphique-zone canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* ======================================
+   SEANCE 6 : MESSAGES
+====================================== */
+
+.messages {
+    max-width: 1100px;
+    margin: 15px auto;
+    padding: 0 20px;
+}
+
+.message {
+    padding: 13px 16px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--bordure);
+}
+
+.message.success,
+.validation-reussie {
+    background: #e7f4e8;
+    color: #246b36;
+}
+
+.message.error,
+.erreurs-generales,
+.validation-echec {
+    background: #fbe9e7;
+    color: #a3261b;
+}
+
+
+/* ======================================
+   SEANCE 6 : GESTION DES REGLES
+====================================== */
+
+.section-regles,
+.formulaire-page,
+.rapport-page {
+    padding: 20px;
+}
+
+.actions-regles,
+.actions-formulaire {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.formulaire-card,
+.rapport-resume,
+.violation-card,
+.aucune-violation {
+    padding: 22px;
+    margin-bottom: 20px;
+    background: var(--white);
+    border: 1px solid var(--bordure);
+    border-radius: 10px;
+}
+
+.formulaire-card {
+    max-width: 680px;
+}
+
+.formulaire-champ {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.formulaire-champ input,
+.formulaire-champ select {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.formulaire-champ label {
+    font-weight: 600;
+}
+
+.aide-champ {
+    color: var(--texte-secondaire);
+}
+
+.erreur-champ {
+    color: #a3261b;
+    margin: 0;
+    font-size: 13px;
+}
+
+.erreurs-generales {
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+}
+
+.bouton-danger {
+    background: #a3261b;
+    color: white;
+    border: none;
+    padding: 9px 13px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.statut-actif {
+    color: #246b36;
+    font-weight: 600;
+}
+
+.statut-inactif {
+    color: #a3261b;
+    font-weight: 600;
+}
+
+.rapport-resume h2 {
+    margin-top: 0;
+}
+
+.violation-card {
+    border-left: 4px solid #b23b32;
+}
+
+.violation-card h3 {
+    color: var(--bleu);
+}
+
+.aucune-violation {
+    border-left: 4px solid var(--vert);
+}
+
+.validation-reussie,
+.validation-echec {
+    padding: 12px;
+    border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .section-regles,
+    .formulaire-page,
+    .rapport-page {
+        padding: 12px;
+    }
+
+    .actions-regles,
+    .actions-formulaire {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .actions-regles a,
+    .actions-formulaire a,
+    .actions-formulaire button {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .formulaire-champ input,
+    .formulaire-champ select {
+        width: 100%;
+    }
+}
+
+/* ==========================================
+   ACTIONS TABLEAU EXPERIMENTATION
+   ========================================== */
+
+.actions-experimentation {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+
+    margin-top: 40px !important;
+    padding: 24px 0 10px !important;
+
+    border-top: 1px solid #e2e8f0 !important;
+}
+
+.actions-experimentation a.action-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    min-height: 42px !important;
+    padding: 10px 18px !important;
+
+    border-radius: 8px !important;
+    border: 1px solid #cbd5e1 !important;
+
+    background: #ffffff !important;
+    color: #334155 !important;
+
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    text-decoration: none !important;
+
+    transition: background 0.2s ease,
+                color 0.2s ease,
+                transform 0.2s ease !important;
+}
+
+.actions-experimentation a.action-btn:hover {
+    background: #f1f5f9 !important;
+    transform: translateY(-2px) !important;
+}
+
+.actions-experimentation a.action-primary {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    border-color: #0f766e !important;
+}
+
+.actions-experimentation a.action-primary:hover {
+    background: #115e59 !important;
+}
+
+.actions-experimentation a.action-outline {
+    background: transparent !important;
+    color: #64748b !important;
+    border-color: #cbd5e1 !important;
+}
+
+.actions-experimentation a.action-outline:hover {
+    background: #f8fafc !important;
+    color: #334155 !important;
+}
+
+@media screen and (max-width: 768px) {
+    .actions-experimentation {
+        justify-content: flex-start !important;
+    }
+
+    .actions-experimentation a.action-btn {
+        width: 100% !important;
+    }
+}

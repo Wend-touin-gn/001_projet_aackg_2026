@@ -1,0 +1,441 @@
+{% extends "graphe/base.html" %} {% block titre %} Accueil, AACKG
+    {%endblock%} {% block contenu %}
+    <h1>Graphe agro-climatique</h1>
+    <!--<section class="cartes">
+      <article><strong>{{ nb_faits }}</strong> faits</article>
+      <article><strong>{{ nb_sites }}</strong> sites</article>
+    </section>
+    <ul>
+      {% for z in zones %}
+      <li>{{ z|upper }}</li>
+      {% empty %}
+      <li>Aucune zone.</li>
+      {% endfor %}
+    </ul>
+
+    {% if nb_faits > 100 %}
+    <p>Graphe complet.</p>
+    {% endif %}-->
+    <section class="dashboard-stats">
+      <div class="stat-card">
+        <div class="stat-label">Entités</div>
+        <div class="stat-value">{{ statistiques.nb_entites }}</div>
+        <div class="stat-description">Entités enregistrées</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Relations</div>
+        <div class="stat-value">{{ statistiques.nb_relations }}</div>
+        <div class="stat-description">Types de relations</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Faits</div>
+        <div class="stat-value">{{ statistiques.nb_faits }}</div>
+        <div class="stat-description">Faits dans la version sélectionnée</div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Versions</div>
+        <div class="stat-value">{{ statistiques.nb_versions }}</div>
+        <div class="stat-description">Versions du graphe</div>
+      </div>
+    </section>
+
+    <section class="dashboard-charts">
+      <article class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2>Répartition des entités</h2>
+            <p>Distribution par type d'entité</p>
+          </div>
+        </div>
+
+        <div class="chart-container">
+          <canvas id="graphiqueEntites"></canvas>
+
+          <div class="chart-center">
+            <span class="chart-center-label">Total</span>
+            <span class="chart-center-value" id="totalEntites"></span>
+          </div>
+        </div>
+      </article>
+
+      <article class="chart-card">
+        <div class="chart-header">
+          <div>
+            <h2>Répartition des faits par relation</h2>
+            <p>Nombre de faits selon le type de relation</p>
+          </div>
+        </div>
+
+        <div class="chart-container chart-container-bar">
+          <canvas id="graphiqueRelations"></canvas>
+        </div>
+      </article>
+    </section>
+
+    {{ entites_par_type|json_script:"donnees-entites" }}
+    {{faits_par_relation|json_script:"donnees-relations" }}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+      const donnees = JSON.parse(
+        document.getElementById("donnees-entites").textContent,
+      );
+
+      const labels = donnees.map((element) => element.type_name);
+      const valeurs = donnees.map((element) => element.nombre);
+
+      // Calcul du total des entités représentées
+      const total = valeurs.reduce((somme, valeur) => somme + valeur, 0);
+
+      // Affichage du total au centre
+      document.getElementById("totalEntites").textContent = total;
+
+      const canvas = document.getElementById("graphiqueEntites");
+
+      new Chart(canvas, {
+        type: "doughnut",
+
+        data: {
+          labels: labels,
+
+          datasets: [
+            {
+              data: valeurs,
+
+              backgroundColor: [
+                "#3498db",
+                "#e74c3c",
+                "#f39c12",
+                "#2ecc71",
+                "#9b59b6",
+                "#1abc9c",
+                "#34495e",
+                "#e67e22",
+                "#95a5a6",
+                "#d35400",
+                "#8e44ad",
+              ],
+
+              borderWidth: 3,
+              borderColor: "#ffffff",
+              hoverOffset: 8,
+            },
+          ],
+        },
+
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+
+          cutout: "72%",
+
+          plugins: {
+            legend: {
+              position: "bottom",
+
+              labels: {
+                padding: 20,
+                usePointStyle: true,
+                pointStyle: "circle",
+              },
+            },
+
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  const valeur = context.raw;
+                  const pourcentage = ((valeur / total) * 100).toFixed(1);
+
+                  return (
+                    context.label + " : " + valeur + " (" + pourcentage + "%)"
+                  );
+                },
+              },
+            },
+          },
+        },
+      });
+
+      // Récupération des données des relations
+      const donneesRelations = JSON.parse(
+        document.getElementById("donnees-relations").textContent,
+      );
+
+      // Extraction des noms de relations
+      const labelsRelations = donneesRelations.map(
+        (element) => element.relation_name,
+      );
+
+      // Extraction des effectifs
+      const valeursRelations = donneesRelations.map(
+        (element) => element.nombre,
+      );
+
+      // Création du graphique
+      new Chart(document.getElementById("graphiqueRelations"), {
+        type: "bar",
+
+        data: {
+          labels: labelsRelations,
+
+          datasets: [
+            {
+              label: "Nombre de faits",
+
+              data: valeursRelations,
+
+              backgroundColor: "#3498db",
+
+              borderRadius: 6,
+
+              borderWidth: 0,
+            },
+          ],
+        },
+
+        options: {
+          indexAxis: "y",
+
+          responsive: true,
+
+          maintainAspectRatio: false,
+
+          plugins: {
+            legend: {
+              display: false,
+            },
+
+            tooltip: {
+              callbacks: {
+                label: function (context) {
+                  return context.raw + " faits";
+                },
+              },
+            },
+          },
+
+          scales: {
+            x: {
+              beginAtZero: true,
+              ticks: {
+                precision: 0,
+              },
+            },
+
+            y: {
+              ticks: {
+                autoSkip: false,
+              },
+            },
+          },
+        },
+      });
+    </script>
+
+    <section class="table-section">
+      <div class="table-header">
+        <div>
+          <h2>Liste des entités</h2>
+          <p>Explorer les entités enregistrées dans le graphe.</p>
+        </div>
+      </div>
+
+      <div class="table-controls">
+        <input
+          type="text"
+          id="rechercheEntites"
+          placeholder="Rechercher une entité..."
+        />
+
+        <select id="filtreType">
+          <option value="">Tous les types</option>
+        </select>
+      </div>
+
+      <div class="table-wrapper">
+        <table id="tableEntites">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nom</th>
+              <th>Type</th>
+              <th>URI</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for entite in entites %}
+
+            <tr>
+              <td>{{ entite.id }}</td>
+              <td>{{ entite.nom }}</td>
+              <td>{{ entite.type.libelle }}</td>
+              <td>{{ entite.uri|default:"-" }}</td>
+            </tr>
+
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-pagination">
+        <div id="informationPagination"></div>
+
+        <div class="pagination-buttons">
+          <button id="pagePrecedente" type="button">Précédent</button>
+
+          <button id="pageSuivante" type="button">Suivant</button>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      // ==============================
+      // TABLEAU DES ENTITES
+      // ==============================
+
+      const table = document.getElementById("tableEntites");
+      const tbody = table.querySelector("tbody");
+
+      const lignes = Array.from(tbody.querySelectorAll("tr"));
+
+      const recherche = document.getElementById("rechercheEntites");
+      const filtreType = document.getElementById("filtreType");
+
+      const boutonPrecedent = document.getElementById("pagePrecedente");
+      const boutonSuivant = document.getElementById("pageSuivante");
+
+      const informationPagination = document.getElementById(
+        "informationPagination",
+      );
+
+      const lignesParPage = 10;
+
+      let pageActuelle = 1;
+
+      let lignesFiltrees = [...lignes];
+
+      // ==============================
+      // CREATION DES FILTRES DE TYPE
+      // ==============================
+
+      const types = [
+        ...new Set(lignes.map((ligne) => ligne.cells[2].textContent.trim())),
+      ];
+
+      types.sort();
+
+      types.forEach((type) => {
+        const option = document.createElement("option");
+        option.value = type;
+        option.textContent = type;
+        filtreType.appendChild(option);
+      });
+
+      // ==============================
+      // FILTRAGE
+      // ==============================
+
+      function filtrerEntites() {
+        const terme = recherche.value.toLowerCase().trim();
+
+        const typeSelectionne = filtreType.value;
+
+        lignesFiltrees = lignes.filter((ligne) => {
+          const nom = ligne.cells[1].textContent.toLowerCase();
+
+          const type = ligne.cells[2].textContent.trim();
+
+          const uri = ligne.cells[3].textContent.toLowerCase();
+
+          const correspondRecherche =
+            nom.includes(terme) || uri.includes(terme);
+
+          const correspondType =
+            typeSelectionne === "" || type === typeSelectionne;
+
+          return correspondRecherche && correspondType;
+        });
+
+        pageActuelle = 1;
+
+        afficherPage();
+      }
+
+      // ==============================
+      // AFFICHAGE
+      // ==============================
+
+      function afficherPage() {
+        lignes.forEach((ligne) => {
+          ligne.style.display = "none";
+        });
+
+        const debut = (pageActuelle - 1) * lignesParPage;
+
+        const fin = debut + lignesParPage;
+
+        const lignesPage = lignesFiltrees.slice(debut, fin);
+
+        lignesPage.forEach((ligne) => {
+          ligne.style.display = "";
+        });
+
+        // Nombre total de pages
+
+        const totalPages = Math.ceil(lignesFiltrees.length / lignesParPage);
+
+        // Informations
+
+        if (lignesFiltrees.length === 0) {
+          informationPagination.textContent = "Aucune entité trouvée.";
+        } else {
+          const debutAffichage = debut + 1;
+
+          const finAffichage = Math.min(fin, lignesFiltrees.length);
+
+          informationPagination.textContent = `Affichage ${debutAffichage} à ${finAffichage} sur ${lignesFiltrees.length} entités`;
+        }
+
+        // Boutons
+
+        boutonPrecedent.disabled = pageActuelle <= 1;
+
+        boutonSuivant.disabled = pageActuelle >= totalPages || totalPages === 0;
+      }
+
+      // ==============================
+      // EVENEMENTS
+      // ==============================
+
+      recherche.addEventListener("input", filtrerEntites);
+
+      filtreType.addEventListener("change", filtrerEntites);
+
+      boutonPrecedent.addEventListener("click", () => {
+        if (pageActuelle > 1) {
+          pageActuelle--;
+
+          afficherPage();
+        }
+      });
+
+      boutonSuivant.addEventListener("click", () => {
+        const totalPages = Math.ceil(lignesFiltrees.length / lignesParPage);
+
+        if (pageActuelle < totalPages) {
+          pageActuelle++;
+
+          afficherPage();
+        }
+      });
+
+      // Initialisation
+
+      afficherPage();
+    </script>
+    {% endblock %}
